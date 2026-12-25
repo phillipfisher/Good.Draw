@@ -2,7 +2,9 @@
 
 **Make something wonderful.** Good Draw is an offline, completely free art playground for the whole family. It is a Good Games title, not a professional editor and not a color-by-number game.
 
-**Repository status:** Design and Claude Code implementation handoff, 2026-12-24. No app, binaries, runtime code or platform validation exists here yet. Phillip delegated the game-design decisions and requested this handoff only. The existing AGPL-3.0 license and repository history are retained.
+**Status:** playable, not released. The complete game runs on an Android emulator and on Windows; iOS compiles but has never been run. See [STATUS.md](docs/STATUS.md) for what was and was not tested.
+
+<img src="docs/screenshots/menu.png" width="200" alt="Main menu"> <img src="docs/screenshots/coloring-book.png" width="200" alt="Coloring a bee"> <img src="docs/screenshots/mirror-magic.png" width="200" alt="Mirror drawing"> <img src="docs/screenshots/gallery.png" width="200" alt="Gallery">
 
 ## The experience
 
@@ -17,7 +19,20 @@
 
 There is no score, timer, failure, energy, required tutorial, violence, competitive ranking, daily obligation, ads, account, purchase, or subscription. Rewards are optional, permanent, cosmetic avatar frames only. Everything needed to play ships with the app.
 
-## Start here (implementation agent)
+## Build and run
+
+You need the .NET SDK in [global.json](global.json) and, for the app, the MAUI workload.
+
+```
+dotnet test --solution Good.Draw.slnx -c Release
+dotnet run -c Release --project eng/Good.Draw.Authoring -- check
+dotnet build src/Good.Draw.App -f net11.0-android
+dotnet build src/Good.Draw.App -f net11.0-windows10.0.19041.0 -r win-x64
+```
+
+On Windows, set `GOODFAMILY_TEST_STORE` to an empty folder first, or the app uses your real Good Family players. Only Debug builds read it; Release builds always use the real store. All art is drawn by code in `eng/Good.Draw.Authoring`; its `build` command regenerates the bundled files.
+
+## Specifications (implementation agent)
 
 1. Read [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md).
 2. Read [START-CLAUDE.md](START-CLAUDE.md) for the exact implementation brief and phased workflow.

@@ -1,6 +1,6 @@
 # Release gate and report template
 
-Design-only handoff; no publication authorized. This checklist complements Good.Games RELEASE-CHECKLIST.md pinned in REFERENCES.md. Mark Pass / Fail / Not applicable (reason) / Not tested with observed command, device, log and commit.
+No publication authorized. Current evidence and open gates are in [STATUS.md](STATUS.md). This checklist complements Good.Games RELEASE-CHECKLIST.md pinned in REFERENCES.md. Mark Pass / Fail / Not applicable (reason) / Not tested with observed command, device, log and commit.
 
 - [ ] Full gameplay scope, all six destinations, all tools, starter catalog actual assets validated.
 - [ ] Free download/use, no ads/IAP/subscriptions/accounts/analytics; offline launch/play and no unnecessary permissions.

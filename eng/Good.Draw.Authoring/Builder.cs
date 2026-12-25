@@ -71,7 +71,7 @@ public static class Builder
         Pixels.Span(white).Fill(0xFFFFFFFF);
         using (var canvas = new SKCanvas(white))
         {
-            canvas.DrawBitmap(line, 0, 0);
+            canvas.DrawBitmap(line, 0, 0, SKSamplingOptions.Default);
         }
 
         var labels = JsonSerializer.SerializeToUtf8Bytes([.. page.Labels], CoreJson.Default.RegionLabelArray);
