@@ -273,11 +273,14 @@ class Capture:
     def connect(self):
         global session
         self.server = subprocess.Popen(["appium", "--address", "127.0.0.1", "--port", "4723"], stdout=(OUT / "appium.log").open("w"), stderr=subprocess.STDOUT)
-        for attempt in range(60):
+        deadline = time.monotonic() + 300  # The first start on a busy runner can take minutes.
+        while True:
             try:
                 call("GET", "/status", timeout=5)
                 break
             except OSError:
+                if self.server.poll() is not None or time.monotonic() > deadline:
+                    raise RuntimeError("Appium did not start; see appium.log") from None
                 time.sleep(1)
         wanted = {"platformName": "iOS", "appium:automationName": "XCUITest", "appium:udid": self.udid, "appium:bundleId": app.BUNDLE_ID, "appium:noReset": True,
                   "appium:platformVersion": self.runtime, "appium:deviceName": self.model, "appium:isHeadless": True, "appium:orientation": "PORTRAIT",
