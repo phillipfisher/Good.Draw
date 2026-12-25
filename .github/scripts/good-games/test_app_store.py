@@ -270,6 +270,18 @@ class ReleaseTests(unittest.TestCase):
         release.category(api, item("appInfos", "i"), True)
         self.assertTrue(all(c.args[0] == "GET" for c in api.request.call_args_list))
 
+    def test_only_missing_rating_answers_are_filled(self):
+        answers = {"parentalControls": True, "gambling": None}
+        api = mock.Mock()
+
+        def request(method, path, body=None):
+            if method == "PATCH":
+                answers.update(body["data"]["attributes"])
+            return {"data": item("ageRatingDeclarations", "r", **answers)}
+        api.request.side_effect = request
+        release.rating(api, item("appInfos", "i"), True)
+        self.assertEqual(answers, {"parentalControls": True, "gambling": False})
+
     def test_first_price_is_never_set_on_a_released_app(self):
         api = mock.Mock()
         api.request.return_value = {"data": None}

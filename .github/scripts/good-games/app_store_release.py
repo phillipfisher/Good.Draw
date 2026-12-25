@@ -3,7 +3,7 @@
 
 python3 app_store_release.py preview|apply [BUILD]
 
-Without apply it only reports. It never submits for review, releases, changes an existing price, category or
+Without apply it only reports. It never submits for review, releases, changes an existing price, category, rating answer or
 territories, and never answers the privacy or content rights questions.
 """
 from decimal import Decimal
@@ -66,7 +66,11 @@ def category(api, info, apply):
 def rating(api, info, apply):
     path = path_of(info) + "/ageRatingDeclaration"
     item = api.request("GET", path)["data"]
-    wanted = {k: v for k, v in RATING.items() if k in item["attributes"]}
+    answers = item["attributes"]
+    for k, v in RATING.items():
+        if answers.get(k) not in (None, v):
+            print(f"Age rating: the owner's answer {k} = {answers[k]} is kept (expected {v}).")
+    wanted = {k: v for k, v in RATING.items() if k in answers and answers[k] is None}
     patch(api, item, wanted, apply, "Age rating")
     after = api.request("GET", path)["data"]["attributes"]
     if apply:
