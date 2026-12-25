@@ -11,9 +11,10 @@
     <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
 
     <ApplicationTitle>Good Draw</ApplicationTitle>
-    <!-- Development only. The shipping identifier has to be chosen and registered by the owner; see docs/RELEASE.md. -->
-    <ApplicationId>com.phillipfisher.gooddraw.dev</ApplicationId>
-    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <!-- Registered with Apple. Android and Windows keep a development ID until the owner registers theirs; see docs/RELEASE.md. -->
+    <ApplicationId>com.phillipfisher.gooddraw</ApplicationId>
+    <ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'ios'">com.phillipfisher.gooddraw.dev</ApplicationId>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
@@ -34,8 +35,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Temporary development icon, marked DEV. The candidate in design/brand is not approved yet. -->
-    <MauiIcon Include="Resources\AppIcon\devicon.svg" Color="#FAF7F0" />
+    <!-- The owner-approved Good Games family icon, copied from design/brand. -->
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" ForegroundScale="0.62" Color="#0B0F4A" />
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#FAF7F0" BaseSize="160,160" />
     <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
@@ -69,7 +70,7 @@
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
     <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
   </PropertyGroup>
-  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and '$(Configuration)' == 'Debug' and !$(RuntimeIdentifier.StartsWith('ios-'))">
+  <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and ($(RuntimeIdentifier.StartsWith('iossimulator-')) or ('$(Configuration)' == 'Debug' and !$(RuntimeIdentifier.StartsWith('ios-'))))">
     <CodesignKey>-</CodesignKey>
     <CodesignRequireProvisioningProfile>false</CodesignRequireProvisioningProfile>
   </PropertyGroup>

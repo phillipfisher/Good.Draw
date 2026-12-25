@@ -1,0 +1,20 @@
+{
+  "appId": "000000",
+  "bundleId": "com.phillipfisher.gooddraw",
+  "platform": "IOS",
+  "version": "1.0.0",
+  "locale": "en-US",
+  "copyright": "2026 Phillip Fisher",
+  "versionMetadata": {
+    "promotionalText": "A little art studio for the whole family. Draw, color, learn and make patterns, with no ads, subscriptions or in-app purchases.",
+    "description": "Grab a color and make something wonderful!\n\nGood Draw is a playful art studio for little artists and big imaginations. There are no scores, no timers and no wrong way to make art.\n\nFREE DRAW\nPick a paper, a color and a brush, and draw whatever you like. Paint with brush, crayon, marker, pencil and rainbow.\n\nCOLORING BOOK\nTap to fill 24 original pictures, or paint them your own way. Turn on Stay in the Lines when you want a helping hand.\n\nLEARN TO DRAW\nFollow 12 friendly lessons one step at a time. Trace the guide or draw on your own.\n\nMIRROR MAGIC\nWatch one stroke turn into mirrors, flowers and kaleidoscope patterns.\n\nSTAMPS & STICKERS\nBuild cheerful scenes with 40 original stickers and your own drawing.\n\nMY GALLERY\nYour work saves by itself. Come back to it, copy it, or save it as a picture.\n\nMADE FOR EVERY AGE\n• Little Hands makes the controls bigger and simpler\n• Undo and redo for every mark\n• Light and dark appearance, and support for larger text\n\nCOMPLETELY FREE\n• No advertisements\n• No in-app purchases or subscriptions\n• No accounts\n• Everything works offline\n\nYour drawings stay on your device. Good Draw has no analytics or trackers.\n\nGood games. No ads. No strings attached.",
+    "keywords": "coloring,paint,sketch,sticker,mirror,kaleidoscope,lessons,trace,toddler,family,offline,art,book",
+    "supportUrl": "https://phillipfisher.github.io/Good.Games.Website/support/",
+    "marketingUrl": "https://phillipfisher.github.io/Good.Games.Website/games/good-draw/"
+  },
+  "appMetadata": {
+    "privacyPolicyUrl": "https://phillipfisher.github.io/Good.Games.Website/privacy/#good-draw",
+    "name": "Good Draw: Ad-Free Drawing",
+    "subtitle": "Draw, color & create freely"
+  }
+}

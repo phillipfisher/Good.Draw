@@ -1,0 +1,345 @@
+"""Play the real app on a new simulator and photograph it. Everything shown is drawn here by touch."""
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import time
+import urllib.error
+import urllib.request
+
+from PIL import Image
+
+import app
+from app_store_images import SIZES
+import store_image
+
+OUT, DEVICE = Path(os.environ["CAPTURE_DIR"]), os.environ["CAPTURE_DEVICE"]
+SIZE = SIZES[{"iphone": "iphone", "ipad-13": "ipad"}[DEVICE]]
+# Models whose screen has exactly the size the store set needs.
+MODELS = {"iphone": ("iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro"), "ipad-13": ("iPad Air 13-inch (M4)", "iPad Air 13-inch (M3)", "iPad Air 13-inch (M2)")}[DEVICE]
+SERVER = "http://127.0.0.1:4723"
+ELEMENT = "element-6066-11e4-a52e-4f735466cecf"
+# Screens in the order they are reached. Those with a headline also become store images.
+HEADLINES = {
+    "01-menu": "A little art studio for everyone",
+    "02-free-draw": "Draw whatever you imagine",
+    "03-coloring": "Color your own way",
+    "04-lesson": "Learn one step at a time",
+    "05-mirror": "Make magical patterns",
+    "06-stickers": "Build a scene with stickers",
+    "07-gallery": "Keep every creation",
+}
+SCREENS = [*HEADLINES, "08-frame", "09-settings"]
+session = None
+
+
+def simctl(*args, **options):
+    return subprocess.run(["xcrun", "simctl", *args], check=True, capture_output=True, text=True, timeout=600, **options).stdout.strip()
+
+
+def call(method, path, body=None, timeout=180):
+    request = urllib.request.Request(SERVER + path, method=method, data=json.dumps(body).encode() if body is not None else None, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.load(response)["value"]
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(error.read().decode()[:600]) from None
+
+
+def wd(method, path, body=None):
+    return call(method, f"/session/{session}{path}", body)
+
+
+def script(name, **arguments):
+    return wd("POST", "/execute/sync", {"script": "mobile: " + name, "args": [arguments]})
+
+
+def find(key, timeout=20, visible=True):
+    """An element by automation ID, or by its spoken name."""
+    text = json.dumps(key)
+    query = f"(name == {text} OR label == {text})" + (" AND visible == 1" if visible else "")
+    deadline = time.monotonic() + timeout
+    while True:
+        found = wd("POST", "/elements", {"using": "-ios predicate string", "value": query})
+        if found:
+            return found[0][ELEMENT]
+        if time.monotonic() > deadline:
+            raise RuntimeError(f"Not on screen: {key}")
+        time.sleep(.3)
+
+
+def rect(element):
+    r = wd("GET", f"/element/{element}/rect")
+    return r["x"], r["y"], r["width"], r["height"]
+
+
+def tap(key, timeout=20):
+    try:
+        element = find(key, 4)
+    except RuntimeError:
+        element = find(key, timeout, visible=False)
+        script("scrollToElement", elementId=element)
+    x, y, w, h = rect(element)
+    script("tap", x=x + w / 2, y=y + h / 2)
+    time.sleep(.7)
+
+
+def color(name):
+    tap("all-colors")
+    tap("sheet-" + name)
+
+
+def paper():
+    """Where the square paper is on screen. It is centered in the canvas with a margin of 8."""
+    x, y, w, h = rect(find("canvas"))
+    side = min(w, h) - 16
+    return x + (w - side) / 2, y + (h - side) / 2, side
+
+
+def touch(points, milliseconds=25):
+    """One finger along points given as fractions of the paper."""
+    left, top, side = paper()
+    move = [{"type": "pointerMove", "duration": 0 if i == 0 else milliseconds, "x": round(left + x * side), "y": round(top + y * side)} for i, (x, y) in enumerate(points)]
+    wd("POST", "/actions", {"actions": [{"type": "pointer", "id": "finger", "parameters": {"pointerType": "touch"},
+                                        "actions": [move[0], {"type": "pointerDown", "button": 0}, *move[1:], {"type": "pointerUp", "button": 0}]}]})
+    time.sleep(.4)
+
+
+def dot(x, y):
+    left, top, side = paper()
+    script("tap", x=left + x * side, y=top + y * side)
+    time.sleep(.5)
+
+
+def arc(cx, cy, radius, start, end, squash=1.0, steps=28):
+    angles = [math.radians(start + (end - start) * i / steps) for i in range(steps + 1)]
+    return [(cx + radius * math.cos(a), cy + radius * squash * math.sin(a)) for a in angles]
+
+
+def saved():
+    """Wait for the autosave, which also proves that the drawing arrived."""
+    deadline = time.monotonic() + 25
+    while time.monotonic() < deadline:
+        if wd("GET", f"/element/{find('status')}/attribute/label") == "Saved":
+            return
+        time.sleep(.5)
+    raise RuntimeError("The drawing was not saved")
+
+
+class Capture:
+    def __init__(self):
+        self.done, self.errors, self.files, self.udid, self.model, self.runtime, self.server = [], [], [], None, None, None, None
+        (OUT / "raw").mkdir(parents=True, exist_ok=True)
+        (OUT / "store").mkdir(exist_ok=True)
+
+    def shoot(self, name, *expected):
+        for key in expected:
+            find(key)
+        time.sleep(.8)
+        target = OUT / "raw" / f"{name}.png"
+        simctl("io", self.udid, "screenshot", str(target))
+        with Image.open(target) as image:
+            if image.size != SIZE:
+                raise RuntimeError(f"{self.model} gives {image.size}, not {SIZE}")
+            if len(image.convert("RGB").resize((60, 120)).getcolors(7200)) < 5:
+                raise RuntimeError(f"{name} looks blank")
+        self.done.append(name)
+        print("Captured", name, flush=True)
+
+    # ---- the tour ----
+
+    def open_mode(self, mode, item=None):
+        tap("mode-" + mode)
+        if item:
+            tap(item)
+        find("canvas")
+        time.sleep(1)
+
+    def home(self, steps):
+        for _ in range(steps):
+            tap("back")
+        find("mode-free-draw")
+
+    def tour(self):
+        find("mode-free-draw", 90)
+        self.shoot("01-menu", "settings", "mode-coloring-book")
+
+        self.open_mode("free-draw")
+        tap("tool-brush")
+        tap("size-large")
+        color("green")
+        touch([(i / 24, .74 - .07 * math.sin(i / 24 * math.pi * 1.6)) for i in range(25)])
+        tap("tool-fill")
+        dot(.5, .93)
+        color("sky")
+        dot(.5, .08)
+        tap("tool-rainbow")
+        touch(arc(.5, .66, .34, 200, 340))
+        touch(arc(.5, .66, .27, 200, 340))
+        tap("tool-brush")
+        color("yellow")
+        for radius in (.075, .05, .02):
+            touch(arc(.84, .17, radius, 0, 372))
+        for x, petals in ((.18, "pink"), (.46, "red"), (.76, "purple")):
+            color("green")
+            touch([(x, .95), (x + .01, .88), (x, .82)])
+            color(petals)
+            touch(arc(x, .8, .035, 0, 372, steps=16))
+            color("yellow")
+            dot(x, .8)
+        saved()
+        self.shoot("02-free-draw", "undo", "done")
+        tap("done")
+        self.shoot("08-frame", "First Splash")
+        tap("Equip Frame")
+        find("canvas")
+        self.home(1)
+
+        self.open_mode("coloring-book", "coloring-busy-bee")
+        tap("tool-fill")
+        for name, spots in (("sky", [(.1, .1)]), ("yellow", [(.36, .55), (.5, .45), (.7, .43)]), ("green", [(.1, .95), (.79, .83)]), ("pink", [(.77, .72), (.75, .54), (.66, .59), (.66, .71), (.85, .6), (.85, .7)]), ("orange", [(.75, .66)])):
+            color(name)
+            for spot in spots:
+                dot(*spot)
+        saved()
+        self.shoot("03-coloring", "stay-in-lines")
+        self.home(2)
+
+        self.open_mode("learn-to-draw", "lesson-sleepy-cat")
+        tap("trace")
+        tap("next-step")
+        tap("next-step")
+        self.shoot("04-lesson", "reference", "next-step")
+        self.home(2)
+
+        self.open_mode("mirror-magic", "symmetry-flower-6")
+        tap("tool-rainbow")
+        tap("size-large")
+        touch([(.5 + .02 * math.sin(t / 3) + .24 * t / 24, .45 - .3 * t / 24) for t in range(25)])
+        tap("tool-brush")
+        color("purple")
+        touch(arc(.5, .2, .08, 90, 330))
+        color("teal")
+        touch(arc(.56, .33, .05, 0, 300, steps=16))
+        color("orange")
+        touch(arc(.5, .4, .045, 180, 360, steps=12))
+        saved()
+        self.shoot("05-mirror", "pattern")
+        self.home(2)
+
+        self.open_mode("stamps-stickers", "scene-garden")
+        for group, sticker, x, y in (("animals", "fox", .3, .66), ("animals", "butterfly", .66, .3), ("animals", "turtle", .7, .74), ("animals", "bee", .4, .4), ("nature", "sunflower", .86, .56), ("nature", "mushroom", .13, .74)):
+            tap("choose-sticker")
+            tap("stickers-" + group)
+            tap("sticker-" + sticker)
+            tap("size-large")
+            dot(x, y)
+        saved()
+        self.shoot("06-stickers", "choose-sticker", "place-sticker")
+        self.home(2)
+
+        tap("mode-my-gallery")
+        self.shoot("07-gallery", "filter-all", "trash")
+        self.home(1)
+
+        tap("settings")
+        self.shoot("09-settings", "little-hands", "frames")
+
+    # ---- the simulator ----
+
+    def boot(self):
+        runtimes = [r for r in json.loads(simctl("list", "runtimes", "-j"))["runtimes"] if r.get("isAvailable") and ".iOS-" in r["identifier"]]
+        runtimes.sort(key=lambda r: tuple(map(int, r["version"].split("."))), reverse=True)
+        types = {t["name"]: t["identifier"] for t in json.loads(simctl("list", "devicetypes", "-j"))["devicetypes"]}
+        for name in MODELS:
+            for runtime in runtimes:
+                if name in types and self.udid is None:
+                    try:
+                        self.udid = simctl("create", "Good Draw Capture", types[name], runtime["identifier"])
+                        self.model, self.runtime = name, runtime["version"]
+                    except subprocess.CalledProcessError:
+                        print(f"{name} does not run iOS {runtime['version']}", flush=True)
+        if self.udid is None:
+            raise RuntimeError(f"This runner has none of {MODELS}. Runtimes: {[r['version'] for r in runtimes]}. Devices: {sorted(types)}")
+        print("Simulator:", self.model, self.runtime, flush=True)
+        simctl("boot", self.udid)
+        simctl("bootstatus", self.udid, "-b")
+        simctl("ui", self.udid, "appearance", "light")
+        simctl("status_bar", self.udid, "override", "--time", "9:41", "--dataNetwork", "wifi", "--wifiMode", "active", "--wifiBars", "3", "--batteryState", "charged", "--batteryLevel", "100")
+        simctl("install", self.udid, str(app.ROOT / "src/Good.Draw.App/bin/Release/net11.0-ios/iossimulator-arm64/Good.Draw.App.app"))
+
+    def connect(self):
+        global session
+        self.server = subprocess.Popen(["appium", "--address", "127.0.0.1", "--port", "4723"], stdout=(OUT / "appium.log").open("w"), stderr=subprocess.STDOUT)
+        for attempt in range(60):
+            try:
+                call("GET", "/status", timeout=5)
+                break
+            except OSError:
+                time.sleep(1)
+        wanted = {"platformName": "iOS", "appium:automationName": "XCUITest", "appium:udid": self.udid, "appium:bundleId": app.BUNDLE_ID, "appium:noReset": True,
+                  "appium:platformVersion": self.runtime, "appium:deviceName": self.model, "appium:isHeadless": True, "appium:orientation": "PORTRAIT",
+                  "appium:language": "en", "appium:locale": "en_US", "appium:skipSyncUiDialogTranslation": True, "appium:newCommandTimeout": 300,
+                  "appium:wdaLaunchTimeout": 300000, "appium:wdaConnectionTimeout": 180000, "appium:waitForIdleTimeout": 1}
+        for attempt in range(3):
+            try:
+                session = call("POST", "/session", {"capabilities": {"alwaysMatch": wanted, "firstMatch": [{}]}}, timeout=900)["sessionId"]
+                return
+            except (OSError, RuntimeError) as error:
+                print(f"::warning::Appium session {attempt + 1} failed: {error}", flush=True)
+        raise RuntimeError("Appium did not start a session")
+
+    def diagnose(self):
+        for action in (lambda: simctl("io", self.udid, "screenshot", str(OUT / "failure.png")), lambda: (OUT / "failure.xml").write_text(wd("GET", "/source"))):
+            try:
+                action()
+            except Exception as error:
+                print("No diagnostics:", error, flush=True)
+
+    def close(self):
+        if session:
+            try:
+                call("DELETE", f"/session/{session}", timeout=30)
+            except (OSError, RuntimeError):
+                pass
+        if self.server:
+            self.server.terminate()
+        if self.udid:
+            subprocess.run(["xcrun", "simctl", "shutdown", self.udid], check=False)
+            subprocess.run(["xcrun", "simctl", "delete", self.udid], check=False)
+
+    def report(self):
+        for folder in ("raw", "store"):
+            for file in sorted((OUT / folder).glob("*.png")):
+                with Image.open(file) as image:
+                    self.files.append({"screen": file.stem, "path": f"{folder}/{file.name}", "width": image.width, "height": image.height, "sha256": hashlib.sha256(file.read_bytes()).hexdigest()})
+        (OUT / "capture.json").write_text(json.dumps({
+            "device": {"iphone": "iphone", "ipad-13": "ipad"}[DEVICE], "model": self.model, "runtime": self.runtime, "orientation": "portrait", "locale": "en-US",
+            "sourceSha": os.environ.get("GITHUB_SHA"), "version": app.source_version(), "errors": self.errors, "files": self.files}, indent=2) + "\n")
+
+    def run(self):
+        try:
+            self.boot()
+            self.connect()
+            self.tour()
+            missing = set(SCREENS) - set(self.done)
+            if missing:
+                raise RuntimeError(f"Missing screens: {sorted(missing)}")
+            for name, headline in HEADLINES.items():
+                store_image.render(OUT / "raw" / f"{name}.png", headline, OUT / "store" / f"{name}.png")
+        except Exception as error:
+            detail = f"{error} {getattr(error, 'stderr', '') or ''}".strip()
+            self.errors.append(detail)
+            print(f"::error::{detail}", flush=True)
+            self.diagnose()
+        finally:
+            self.close()
+            self.report()
+        if self.errors:
+            raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    Capture().run()

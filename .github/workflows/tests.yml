@@ -30,6 +30,10 @@ jobs:
       - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
         with:
           global-json-file: global.json
+      - name: Release scripts and App Store listing
+        run: |
+          for f in .github/scripts/good-games/*.sh; do bash -n "$f"; done
+          bash .github/scripts/good-games/app-store-metadata-validate.sh
       - name: Package checksums
         working-directory: packages
         run: sha256sum -c SHA256SUMS
