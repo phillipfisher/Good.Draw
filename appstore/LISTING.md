@@ -7,6 +7,8 @@ The listing text is in [listing.json](listing.json); [README.md](README.md) expl
 
 ## Done through the actions on 2026-12-25
 - [x] Listing text, category (Games, Family), review contact and [note](review-notes.md), manual release
+- [x] 7 iPhone screenshots, 7 iPad screenshots, the header and the search results image
+- [x] Build 1.0 (2.1) chosen for review
 - [x] Free price and 173 of 175 territories were already set, and so was the age rating. Its parental controls answer (yes) was kept
 
 ## By hand in App Store Connect

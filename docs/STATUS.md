@@ -1,13 +1,13 @@
 # Status — 2026-12-25
 
-The game is implemented: all five creative modes, the gallery and all starter art work on an Android emulator, on an iPad simulator and, as far as automation could check, on Windows. It is **not release-ready**. A signed build is on TestFlight, but nobody has tried it on a physical device yet, and several gates below need the owner.
+The game is implemented: all five creative modes, the gallery and all starter art work on an Android emulator, on iPhone and iPad simulators and, as far as automation could check, on Windows. It is **not release-ready**. Build 1.0 (2.1) is on TestFlight and chosen for review, with the listing and images in place, but nothing was submitted. Nobody has tried it on a physical device yet, and several gates below need the owner.
 
 | Phase | State |
 |---|---|
 | 0 Packages and portable foundation | Done |
 | 1–4 Engine, saves, all modes, all art | Done |
 | 5 Family, rewards, lifecycle | Done where it can be tested without signed builds |
-| 6 Validation | Android emulator, iPad simulator, Windows automation and portable tests done; device matrix open |
+| 6 Validation | Android emulator, iPhone and iPad simulators, Windows automation and portable tests done; device matrix open |
 | Public release | Not authorized |
 
 ## Commands run
@@ -21,10 +21,11 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 | `dotnet build src/Good.Draw.App -f net11.0-android -c Release -p:RuntimeIdentifier=android-x64` | succeeds, 30 MB APK, debug key |
 | `dotnet build src/Good.Draw.App -f net11.0-windows10.0.19041.0 -r win-x64` (Debug and Release) | succeeds |
 | `dotnet build src/Good.Draw.App -f net11.0-ios -c Debug` on Windows | code compiles |
-| Screenshot Maker, iPad Pro 13-inch simulator ([run 51730800742](https://github.com/phillipfisher/Good.Draw/actions/runs/51730800742), `f635b6d`) | Release build ran; all 229 content files match the catalog; 9 of 9 screens captured |
-| The same run, iPhone simulator | 6 screens captured, then stopped by a fault in the capture script (the next run, 51739010403, stopped there on both devices, again because of the script); Stamps & Stickers, gallery and settings not yet seen on iPhone |
+| Screenshot Maker, iPhone 18 Pro Max and iPad Pro 13-inch simulators ([run 51753253905](https://github.com/phillipfisher/Good.Draw/actions/runs/51753253905), `844a112`) | Release build ran; 10 of 10 screens captured on each; every image looked at |
 | App Store metadata, read-only preview ([run 51713895871](https://github.com/phillipfisher/Good.Draw/actions/runs/51713895871)) | matches app 6851860094, draft 1.0; nothing changed at Apple |
-| iOS TestFlight ([run 51753309402](https://github.com/phillipfisher/Good.Draw/actions/runs/51753309402), `844a112`) | tests, signing and checks passed; Apple accepted **1.0 (2.1)** |
+| iOS TestFlight ([run 51753309402](https://github.com/phillipfisher/Good.Draw/actions/runs/51753309402), `844a112`) | tests, signing and checks passed; Apple accepted and processed **1.0 (2.1)**. An earlier upload, 1.0 (1.1), lacks these fixes |
+| App Store images ([run 51767719197](https://github.com/phillipfisher/Good.Draw/actions/runs/51767719197)) | 7 iPhone and 7 iPad screenshots, header and search results image placed and read back |
+| Prepare App Review ([run 51768098709](https://github.com/phillipfisher/Good.Draw/actions/runs/51768098709)) | 1.0 (2.1) chosen for review; nothing submitted |
 
 ## Acceptance results
 **Portable (E01–E14, S01–S08, S10–S12, C01–C03, C05, C06, R01–R03):** covered by the automated tests above. The memory test failed once when it shared the process with other tests. It now runs alone and has passed since.
@@ -41,10 +42,11 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 
 **iOS simulators** (Release build, standalone player, driven by Appium; images looked at one by one):
 - iPad: all six destinations, fill, stay in the lines, tracing, a mirror pattern, the sticker picker, saving, the First Splash reward, gallery and settings.
-- iPhone: menu, Free Draw, coloring, a lesson, a mirror pattern and the reward.
+- iPhone: the same screens as iPad.
+- Quick circles: all four round on iPad. On iPhone the three slower ones (0.3 to 0.8 seconds) are closed without gaps; the fastest (0.14 seconds) lost about 25 ms of movement and has one flat side. The slow simulator is the likely cause, but this is not proven. Try fast scribbles on a real iPhone.
 - The first runs found a real fault: the iOS Release build rewrote the bundled PNGs, so coloring pages and stickers failed their checksum. `OptimizePNGs` is now off, and the build stops if any bundled file differs from the catalog.
 
-**Sticker picker** (replaces the colors while Sticker is selected): Android emulator in phone and tablet sizes, including unfolding, and the iPad simulator. Not seen on iPhone or Windows.
+**Sticker picker** (replaces the colors while Sticker is selected): Android emulator in phone and tablet sizes, including unfolding, and the iPhone and iPad simulators. Not seen on Windows.
 
 **Windows** (unpackaged, isolated family store), driven through UI Automation and checked against the saved files:
 - Four players with separate art; wrong and right PIN; a blocked player cannot be chosen and gets no folder.
