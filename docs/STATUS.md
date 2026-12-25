@@ -22,7 +22,7 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 | `dotnet build src/Good.Draw.App -f net11.0-windows10.0.19041.0 -r win-x64` (Debug and Release) | succeeds |
 | `dotnet build src/Good.Draw.App -f net11.0-ios -c Debug` on Windows | code compiles |
 | Screenshot Maker, iPad Pro 13-inch simulator ([run 51730800742](https://github.com/phillipfisher/Good.Draw/actions/runs/51730800742), `f635b6d`) | Release build ran; all 229 content files match the catalog; 9 of 9 screens captured |
-| The same run, iPhone simulator | 6 screens captured, then stopped by a fault in the capture script (fixed in `bdb8afb`); Stamps & Stickers, gallery and settings not yet seen on iPhone |
+| The same run, iPhone simulator | 6 screens captured, then stopped by a fault in the capture script (the next run, 51739010403, stopped there on both devices, again because of the script); Stamps & Stickers, gallery and settings not yet seen on iPhone |
 | App Store metadata, read-only preview ([run 51713895871](https://github.com/phillipfisher/Good.Draw/actions/runs/51713895871)) | matches app 6851860094, draft 1.0; nothing changed at Apple |
 | iOS TestFlight workflow | set up, never run |
 
@@ -62,7 +62,7 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 - Long sessions by real toddlers and adults; frame rate on real hardware.
 
 ## Known limits
-- On the iOS simulator, quick strokes lost points near their start, so curves came out flattened. Likely cause, not yet confirmed: iOS combines several finger positions into one event when the app is busy, and only the last one is used. The capture script now draws more slowly, so its images do not show this.
+- On the iOS simulator, quick strokes lost points near their start, so curves came out flattened. Likely cause, not yet confirmed: iOS combines several finger positions into one event when the app is busy, and only the last one is used. Drawing more slowly in the capture script reduced this but did not remove it on the iPad.
 - Fill stops at the soft edge of a line, as specified (color distance 12), which leaves a faint light seam beside strokes of the same color.
 - Status bar icons are white on the light reward and frame pages. Those pages belong to Good.Frame.
 - A hard process kill can lose at most the last few seconds, as designed (save after 2 s idle, or every 10 s).

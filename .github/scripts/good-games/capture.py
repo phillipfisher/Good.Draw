@@ -89,16 +89,18 @@ def scroll_menu(key):
 
 
 def scroll_sheet(key):
-    """The same for the sticker sheet, whose last row can be cut off at the bottom. The drag starts beside the cards."""
-    window = wd("GET", "/window/rect")
-    left = rect(find("one-color"))[0] - 6
+    """The same for the sticker sheet, whose last row can be cut off at the bottom. The drag runs in the gap between two cards, inside the scrolling part."""
+    height = wd("GET", "/window/rect")["height"]
+    left = rect(find("one-color"))[0]
     for _ in range(4):
         x, y, w, h = rect(find(key, visible=False))
-        if y + h / 2 < window["height"] * .9:
+        if y + h / 2 < height * .9:
             return
-        script("dragFromToForDuration", duration=.1, fromX=left, fromY=window["height"] * .85, toX=left, toY=window["height"] * .7)
+        gap = x - 5 if x > left + 20 else x + w + 5
+        script("dragFromToForDuration", duration=.1, fromX=gap, fromY=height * .85, toX=gap, toY=height * .7)
         time.sleep(1)
-    raise RuntimeError(f"Could not scroll to {key}")
+        if abs(rect(find(key, visible=False))[1] - y) < 1:
+            return  # Nothing left to scroll: on a large screen the whole sheet fits.
 
 
 def tap(key, timeout=20):
@@ -146,6 +148,11 @@ def dot(x, y):
 def arc(cx, cy, radius, start, end, squash=1.0, steps=28):
     angles = [math.radians(start + (end - start) * i / steps) for i in range(steps + 1)]
     return [(cx + radius * math.cos(a), cy + radius * squash * math.sin(a)) for a in angles]
+
+
+def finer(points, steps=6):
+    """More points along the same straight lines, so corners stay sharp."""
+    return [(x + (u - x) * i / steps, y + (v - y) * i / steps) for (x, y), (u, v) in zip(points, points[1:]) for i in range(steps)] + points[-1:]
 
 
 def saved():
@@ -247,8 +254,8 @@ class Capture:
         tap("trace")
         touch(arc(.325, .43, .176, 0, 368, squash=.886))
         tap("next-step")
-        touch([(.177, .36), (.178, .28), (.178, .19), (.225, .23), (.275, .265)])
-        touch([(.375, .265), (.425, .23), (.472, .19), (.473, .28), (.475, .36)])
+        touch(finer([(.177, .36), (.178, .19), (.275, .265)], 12))
+        touch(finer([(.375, .265), (.472, .19), (.475, .36)], 12))
         tap("next-step")
         saved()
         self.shoot("04-lesson", "reference", "next-step")
