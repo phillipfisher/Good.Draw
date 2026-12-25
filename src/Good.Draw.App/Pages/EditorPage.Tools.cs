@@ -23,6 +23,10 @@ public sealed partial class EditorPage
     private readonly Dictionary<ToolKind, ToolSize> _sizes = [];
     private IconButton? _allColors;
     private ScrollView? _swatchLine;
+    private readonly List<StickerButton> _stickerButtons = [];
+    private View? _palette;
+    private ContentView _picker = new();
+    private ScrollView? _stickerLine;
     private SKCanvasView? _reference;
     private Label? _stepLabel;
     private Label? _prompt;
@@ -152,7 +156,9 @@ public sealed partial class EditorPage
         _toolButtons.Clear();
         _sizeButtons.Clear();
         _swatches.Clear();
-        _swatchLine = null;
+        _swatchLine = _stickerLine = null;
+        _stickerButtons.Clear();
+        _picker = new ContentView { IsVisible = false };
         _rail.Content = _bottom.Content = _lessonTop.Content = null;
         // A view that still belongs to the previous toolbar cannot be added to the next one.
         _optionsHost = new ContentView();
@@ -193,8 +199,9 @@ public sealed partial class EditorPage
             stack.Add(Build.IconTiles(3, [.. _toolButtons.Values, more]));
             stack.Add(Build.Tiles(3, 4, _sizeButtons.Values));
             stack.Add(_optionsHost);
-            stack.Add(Build.Tiles(4, 2, _swatches));
-            stack.Add(colors);
+            _palette = new VerticalStackLayout { Spacing = 10, Children = { Build.Tiles(4, 2, _swatches), colors } };
+            stack.Add(_palette);
+            stack.Add(_picker);
             _rail.Content = new ScrollView { Content = stack, WidthRequest = Little ? 268 : 236 };
             _middle.Remove(_rail);
             _middle.Add(_rail, Player.State.ToolbarLeft ? 0 : 2);
@@ -203,27 +210,29 @@ public sealed partial class EditorPage
         {
             _middle.Remove(_rail);
             _lessonTop.Content = lesson;
-            var sizes = new Grid { ColumnDefinitions = [new(GridLength.Auto), new(GridLength.Star)], ColumnSpacing = 8 };
+            // Always room for a button with a label, so that the paper keeps its place when options appear.
+            var sizes = new Grid { ColumnDefinitions = [new(GridLength.Auto), new(GridLength.Star)], ColumnSpacing = 8, MinimumHeightRequest = Math.Max(Touch, 56) };
             sizes.Add(new HorizontalStackLayout { Children = { _sizeButtons[ToolSize.Small], _sizeButtons[ToolSize.Medium], _sizeButtons[ToolSize.Large] } });
             sizes.Add(_optionsHost, 1);
             _swatchLine = Build.Line(0, _swatches);
+            _palette = WithEnd(_swatchLine, colors);
             _bottom.Content = new VerticalStackLayout
             {
                 Padding = new Thickness(8, 2, 8, 6),
                 Spacing = 4,
-                Children = { WithEnd(Build.Line(4, _toolButtons.Values), more), WithEnd(_swatchLine, colors), sizes },
+                Children = { WithEnd(Build.Line(4, _toolButtons.Values), more), _palette, _picker, sizes },
             };
         }
 
         ShowChoices();
+    }
 
-        static Grid WithEnd(View line, View end)
-        {
-            var grid = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Auto)], ColumnSpacing = 4 };
-            grid.Add(line);
-            grid.Add(end, 1);
-            return grid;
-        }
+    private static Grid WithEnd(View line, View end)
+    {
+        var grid = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Auto)], ColumnSpacing = 4 };
+        grid.Add(line);
+        grid.Add(end, 1);
+        return grid;
     }
 
     private IconButton ToolButton(ToolKind tool)
@@ -244,7 +253,7 @@ public sealed partial class EditorPage
         _gestures.HandTool = false;
         _tool = tool;
         ShowChoices();
-        if (tool == ToolKind.Sticker && (again || Little))
+        if (tool == ToolKind.Sticker && again)
         {
             ShowStickers();
         }
@@ -303,6 +312,8 @@ public sealed partial class EditorPage
             swatch.Opacity = used ? 1 : 0.45;
         }
 
+        ShowPicker();
+
         // A color from the sheet may be outside the row, or not be in it at all.
         var shown = _swatches.Find(b => b.Color == _color);
         if (_allColors is not null)
@@ -310,12 +321,73 @@ public sealed partial class EditorPage
             _allColors.IsSelected = used && shown is null;
         }
 
-        if (used && shown is not null && _swatchLine is { Width: > 0 } line && (shown.X < line.ScrollX || shown.X + shown.Width > line.ScrollX + line.Width))
+        if (used)
         {
-            _ = line.ScrollToAsync(shown, ScrollToPosition.Center, false);
+            Reveal(_swatchLine, shown);
         }
 
         ShowOptions();
+    }
+
+    private static void Reveal(ScrollView? line, View? shown)
+    {
+        if (shown is not null && line is { Width: > 0 } && (shown.X < line.ScrollX || shown.X + shown.Width > line.ScrollX + line.Width))
+        {
+            _ = line.ScrollToAsync(shown, ScrollToPosition.Center, false);
+        }
+    }
+
+    /// <summary>With the sticker tool, the stickers take the place of the colors. Both have the same height below the paper, so it does not move.</summary>
+    private void ShowPicker()
+    {
+        var stickers = _tool == ToolKind.Sticker;
+        if (stickers && _picker.Content is null)
+        {
+            BuildPicker();
+        }
+
+        _picker.IsVisible = stickers;
+        _palette?.IsVisible = !stickers;
+        foreach (var button in _stickerButtons)
+        {
+            button.Show(button.Id == _sticker?.Id);
+        }
+
+        Reveal(_stickerLine, _stickerButtons.Find(b => b.Id == _sticker?.Id));
+    }
+
+    private void BuildPicker()
+    {
+        foreach (var entry in Services.Content.Library.Catalog.Of("sticker").OrderBy(e => Catalog.StickerCategories.ToList().IndexOf(e.Category!)))
+        {
+            _stickerButtons.Add(new StickerButton(entry.Id, Services.Content.Name(entry), Services.Content.SmallSticker(entry), Touch, () =>
+            {
+                if (!_art.Canvas.InGesture)
+                {
+                    _ = ChooseStickerAsync(entry, _tint && entry.Files.ContainsKey("mask"));
+                }
+            }));
+        }
+
+        var all = new IconButton { Icon = Icons.Sticker, Text = Strings.Choose, Key = "choose-sticker", MinimumWidthRequest = 60, MinimumHeightRequest = Touch };
+        all.Clicked += (_, _) => ShowStickers();
+        if (_wide == true)
+        {
+            _picker.Content = new VerticalStackLayout { Spacing = 10, Children = { all, Build.Tiles(4, 4, _stickerButtons) } };
+            return;
+        }
+
+        var line = _stickerLine = Build.Line(4, _stickerButtons);
+        // The chosen sticker can be far along the row, whose positions are known only after it is laid out.
+        line.SizeChanged += (_, _) => Dispatcher.Dispatch(() =>
+        {
+            // Turning or unfolding the device can replace the row before this runs.
+            if (line == _stickerLine)
+            {
+                Reveal(line, _stickerButtons.Find(b => b.Id == _sticker?.Id));
+            }
+        });
+        _picker.Content = WithEnd(line, all);
     }
 
     /// <summary>The few extra buttons that belong to this mode and tool.</summary>
@@ -331,7 +403,11 @@ public sealed partial class EditorPage
 
         if (_tool == ToolKind.Sticker)
         {
-            options.Add(Option(Icons.Sticker, Strings.Choose, "choose-sticker", null, ShowStickers));
+            if (_tint)
+            {
+                options.Add(Option(Icons.Palette, Strings.AllColors, "sticker-color", null, ShowColors));
+            }
+
             options.Add(Option(Icons.Place, Strings.Place, "place-sticker", null, ShowPlaces));
             if (!Little)
             {
@@ -467,14 +543,16 @@ public sealed partial class EditorPage
         ? new StickerStyle(image, Tools.Width(ToolKind.Sticker, Size), _turn, _tint ? _color : null, transforms, clip)
         : null;
 
-    private void ShowStickers()
+    private void ShowStickers() => ShowStickers(_tint);
+
+    private void ShowStickers(bool oneColor)
     {
         var chips = Build.Line(6, Catalog.StickerCategories.Select(c => Build.Chip(Text.Find("Category_" + c, c), "stickers-" + c, c == _stickerCategory, () =>
         {
             _stickerCategory = c;
-            ShowStickers();
+            ShowStickers(oneColor);
         })));
-        var tint = new IconButton { Icon = Icons.Fill, Text = Strings.OneColor, Key = "one-color", IsRow = true, IsToggle = true, IsSelected = _tint };
+        var tint = new IconButton { Icon = Icons.Fill, Text = Strings.OneColor, Key = "one-color", IsRow = true, IsToggle = true, IsSelected = oneColor };
         var cards = new List<(CatalogEntry Entry, ArtCard Card)>();
         foreach (var entry in Services.Content.Library.Catalog.Of("sticker").Where(e => e.Category == _stickerCategory))
         {
@@ -490,7 +568,7 @@ public sealed partial class EditorPage
 
         tint.Clicked += (_, _) =>
         {
-            tint.IsSelected = !tint.IsSelected;
+            tint.IsSelected = oneColor = !oneColor;
             ShowMasks();
         };
         ShowMasks();

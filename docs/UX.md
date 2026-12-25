@@ -67,7 +67,7 @@ Native MAUI/XAML layout/chrome, Skia canvas + content thumbnails. No screenshot-
 └────────────────────────────────┘
 ```
 
-Undo/redo/Done may wrap to a second row or accessible overflow on exceptionally narrow/large-text layouts, but Undo and core action remain immediately reachable. Use native safe areas. No controls floating over paper except optional zoom/guide when explicitly active. Palette is a horizontal list on small phones, with clear continuation affordance and snap; expand All colors as a grid sheet. Swatch row must not intercept canvas input. Mode-specific row (Next, Stay in the lines, Pattern, sticker categories) replaces generic unused options; More contains secondary actions.
+Undo/redo/Done may wrap to a second row or accessible overflow on exceptionally narrow/large-text layouts, but Undo and core action remain immediately reachable. Use native safe areas. No controls floating over paper except optional zoom/guide when explicitly active. Palette is a horizontal list on small phones, with clear continuation affordance and snap; expand All colors as a grid sheet. Swatch row must not intercept canvas input. While Sticker is selected, in every mode, the stickers take the place of the palette; Choose opens all of them by category, and one-color stamps get a Colors button. The paper must not move when tools change. Mode-specific row (Next, Stay in the lines, Pattern, sticker categories) replaces generic unused options; More contains secondary actions.
 
 ### Tablet / desktop landscape
 ```text

@@ -7,6 +7,7 @@ namespace Good.Draw.App.Services;
 public static class Content
 {
     private static readonly ConcurrentDictionary<(string Id, bool Mask), Task<SKImage>> Stickers = new();
+    private static readonly ConcurrentDictionary<string, Task<byte[]>> SmallStickers = new();
     private static Task<ContentLibrary>? _library;
 
     public static Task<ContentLibrary> LibraryAsync() => _library ??= ContentLibrary.OpenAsync(Open);
@@ -26,6 +27,15 @@ public static class Content
         using var bitmap = await Library.ReadImageAsync(entry.File(mask ? "mask" : "color")).ConfigureAwait(false);
         return SKImage.FromBitmap(bitmap);
     }));
+
+    /// <summary>A small copy for the row of stickers, where forty full pictures would waste memory.</summary>
+    public static ImageSource SmallSticker(CatalogEntry entry) => ImageSource.FromStream(async _ => new MemoryStream(await SmallStickers.GetOrAdd(entry.Id, _ => Task.Run(async () =>
+    {
+        using var full = await Library.ReadImageAsync(entry.File("color")).ConfigureAwait(false);
+        using var small = full.Resize(new SKImageInfo(160, 160, full.ColorType, full.AlphaType), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+        using var png = small.Encode(SKEncodedImageFormat.Png, 100);
+        return png.ToArray();
+    })).ConfigureAwait(false), writable: false));
 
     private static Task<Stream> Open(string path) => FileSystem.Current.OpenAppPackageFileAsync("content/" + path);
 }
