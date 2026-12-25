@@ -88,9 +88,24 @@ def scroll_menu(key):
     raise RuntimeError(f"Could not scroll to {key}")
 
 
+def scroll_sheet(key):
+    """The same for the sticker sheet, whose last row can be cut off at the bottom. The drag starts beside the cards."""
+    window = wd("GET", "/window/rect")
+    left = rect(find("one-color"))[0] - 6
+    for _ in range(4):
+        x, y, w, h = rect(find(key, visible=False))
+        if y + h / 2 < window["height"] * .9:
+            return
+        script("dragFromToForDuration", duration=.1, fromX=left, fromY=window["height"] * .85, toX=left, toY=window["height"] * .7)
+        time.sleep(1)
+    raise RuntimeError(f"Could not scroll to {key}")
+
+
 def tap(key, timeout=20):
     if key.startswith("mode-") or key == "settings":
         scroll_menu(key)
+    if key.startswith("sticker-"):
+        scroll_sheet(key)
     try:
         element = find(key, 4)
     except RuntimeError:
@@ -113,12 +128,12 @@ def paper():
     return x + (w - side) / 2, y + (h - side) / 2, side
 
 
-def touch(points, milliseconds=25):
-    """One finger along points given as fractions of the paper."""
+def touch(points, milliseconds=45):
+    """One finger along points given as fractions of the paper. It rests a moment first, because a slow runner can miss the start of a quick stroke."""
     left, top, side = paper()
     move = [{"type": "pointerMove", "duration": 0 if i == 0 else milliseconds, "x": round(left + x * side), "y": round(top + y * side)} for i, (x, y) in enumerate(points)]
     wd("POST", "/actions", {"actions": [{"type": "pointer", "id": "finger", "parameters": {"pointerType": "touch"},
-                                        "actions": [move[0], {"type": "pointerDown", "button": 0}, *move[1:], {"type": "pointerUp", "button": 0}]}]})
+                                        "actions": [move[0], {"type": "pointerDown", "button": 0}, {"type": "pause", "duration": 200}, *move[1:], {"type": "pointerUp", "button": 0}]}]})
     time.sleep(.4)
 
 
@@ -185,11 +200,17 @@ class Capture:
         tap("tool-brush")
         tap("size-large")
         color("green")
-        touch([(i / 24, .74 - .07 * math.sin(i / 24 * math.pi * 1.6)) for i in range(25)])
+        hill = [(i / 24, .74 - .07 * math.sin(i / 24 * math.pi * 1.6)) for i in range(25)]
+        touch(hill)
         tap("tool-fill")
         dot(.5, .93)
         color("sky")
         dot(.5, .08)
+        # Once more over the edges, where fill stops at the soft rim of the line.
+        tap("tool-brush")
+        color("green")
+        for shift in (-.006, .008):
+            touch([(x, y + shift) for x, y in hill])
         tap("tool-rainbow")
         touch(arc(.5, .66, .34, 200, 340))
         touch(arc(.5, .66, .27, 200, 340))
