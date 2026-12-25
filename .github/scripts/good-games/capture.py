@@ -75,7 +75,22 @@ def rect(element):
     return r["x"], r["y"], r["width"], r["height"]
 
 
+def scroll_menu(key):
+    """The menu is longer than the screen, and a card that is only partly visible cannot be tapped in its middle."""
+    height = wd("GET", "/window/rect")["height"]
+    for _ in range(6):
+        x, y, w, h = rect(find(key, visible=False))
+        if 50 < y + h / 2 < height * .85:
+            return
+        start, end = (.7, .4) if y + h / 2 > height / 2 else (.4, .7)
+        script("dragFromToForDuration", duration=.1, fromX=8, fromY=height * start, toX=8, toY=height * end)
+        time.sleep(1)
+    raise RuntimeError(f"Could not scroll to {key}")
+
+
 def tap(key, timeout=20):
+    if key.startswith("mode-") or key == "settings":
+        scroll_menu(key)
     try:
         element = find(key, 4)
     except RuntimeError:
@@ -160,7 +175,7 @@ class Capture:
     def home(self, steps):
         for _ in range(steps):
             tap("back")
-        find("mode-free-draw")
+        find("mode-free-draw", visible=False)
 
     def tour(self):
         find("mode-free-draw", 90)
@@ -199,7 +214,7 @@ class Capture:
 
         self.open_mode("coloring-book", "coloring-busy-bee")
         tap("tool-fill")
-        for name, spots in (("sky", [(.1, .1)]), ("yellow", [(.36, .55), (.5, .45), (.7, .43)]), ("green", [(.1, .95), (.79, .83)]), ("pink", [(.77, .72), (.75, .54), (.66, .59), (.66, .71), (.85, .6), (.85, .7)]), ("orange", [(.75, .66)])):
+        for name, spots in (("sky", [(.1, .1)]), ("yellow", [(.36, .55), (.5, .45), (.7, .43)]), ("green", [(.1, .95), (.777, .837)]), ("pink", [(.844, .56), (.943, .61), (.94, .715), (.844, .757), (.75, .715), (.75, .61)]), ("orange", [(.844, .66)])):
             color(name)
             for spot in spots:
                 dot(*spot)
@@ -209,8 +224,12 @@ class Capture:
 
         self.open_mode("learn-to-draw", "lesson-sleepy-cat")
         tap("trace")
+        touch(arc(.325, .43, .176, 0, 368, squash=.886))
         tap("next-step")
+        touch([(.177, .36), (.178, .28), (.178, .19), (.225, .23), (.275, .265)])
+        touch([(.375, .265), (.425, .23), (.472, .19), (.473, .28), (.475, .36)])
         tap("next-step")
+        saved()
         self.shoot("04-lesson", "reference", "next-step")
         self.home(2)
 
