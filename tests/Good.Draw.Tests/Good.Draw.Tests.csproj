@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodDrawLibTfm)</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <OutputType>Exe</OutputType>
+    <NoWarn>$(NoWarn);CA1707;CA1861;CA2007;xUnit1051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <Using Include="Xunit" />
+    <ProjectReference Include="..\..\src\Good.Draw.Storage\Good.Draw.Storage.csproj" />
+    <ProjectReference Include="..\..\eng\Good.Draw.Authoring\Good.Draw.Authoring.csproj" />
+  </ItemGroup>
+</Project>

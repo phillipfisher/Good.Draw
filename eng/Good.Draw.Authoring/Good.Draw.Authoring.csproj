@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Draws every bundled asset from the source shapes in this folder. Not part of the app. -->
+  <PropertyGroup>
+    <TargetFramework>$(GoodDrawLibTfm)</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsToolProject>true</IsToolProject>
+    <NoWarn>$(NoWarn);CA1062;CA1861;CA2000;CA1305;CA1303;CA1822</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <ProjectReference Include="..\..\src\Good.Draw.Rendering\Good.Draw.Rendering.csproj" />
+  </ItemGroup>
+</Project>

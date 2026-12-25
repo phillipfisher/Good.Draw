@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(GoodDrawLibTfm)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Good.Draw.Rendering\Good.Draw.Rendering.csproj" />
+  </ItemGroup>
+</Project>

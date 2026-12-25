@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Good.Draw.Core/Good.Draw.Core.csproj" />
+    <Project Path="src/Good.Draw.Rendering/Good.Draw.Rendering.csproj" />
+    <Project Path="src/Good.Draw.Storage/Good.Draw.Storage.csproj" />
+  </Folder>
+  <Folder Name="/eng/">
+    <Project Path="eng/Good.Draw.Authoring/Good.Draw.Authoring.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Good.Draw.Tests/Good.Draw.Tests.csproj" />
+  </Folder>
+</Solution>

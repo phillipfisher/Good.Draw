@@ -1,0 +1,3 @@
+# The catalog lists exact bytes and hashes of these files.
+src/Good.Draw.App/Resources/Raw/content/** -text
+*.nupkg binary
