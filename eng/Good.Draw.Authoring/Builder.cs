@@ -115,10 +115,12 @@ public static class Builder
     private static CatalogEntry Scene(string folder, string id, string title, string description, Action<Brush> draw)
     {
         using var background = Brush.Render(1536, draw);
+        // White paper on a white card would look like a missing picture.
+        using var preview = Brush.Render(1536, id == "blank" ? new Action<Brush>(b => { draw(b); b.Line(Shapes.Rect(24, 24, 952, 952), "#AEB4C2", 12); }) : draw);
         return Entry("scene", id, title, new()
         {
             ["background"] = Write(folder, $"scenes/{id}/background.png", Png.EncodeOpaque(background, 9), 1536, 1536),
-            ["thumbnail"] = Image(folder, $"scenes/{id}/thumbnail.png", ArtSnapshot.Thumbnail(background, Thumb), true),
+            ["thumbnail"] = Image(folder, $"scenes/{id}/thumbnail.png", ArtSnapshot.Thumbnail(preview, Thumb), true),
         }) with { Description = description };
     }
 

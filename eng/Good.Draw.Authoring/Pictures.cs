@@ -50,15 +50,15 @@ internal static class Pictures
         }),
         ("learn-to-draw", "Learn to Draw", b =>
         {
-            b.Line(Circle(170, 480, 62), "#7F92C4", 22);
+            b.Line(Circle(130, 480, 62), "#7F92C4", 22);
             for (var i = 0; i < 6; i++)
             {
-                b.Line(Petal(460, 480, 130, 96, i * 60, 46), "#5B76C8", 20);
-                b.Fill(Petal(800, 420, 146, 108, i * 60, 50), "#F184AD").Line(Petal(800, 420, 146, 108, i * 60, 50), Brush.Ink, 20);
+                b.Line(Petal(410, 480, 130, 96, i * 60, 46), "#5B76C8", 20);
+                b.Fill(Petal(762, 420, 146, 108, i * 60, 50), "#F184AD").Line(Petal(762, 420, 146, 108, i * 60, 50), Brush.Ink, 20);
             }
 
-            b.Line(Circle(460, 480, 52), "#5B76C8", 20);
-            b.Line(Curve(800, 590, 812, 720, 800, 860), Brush.Ink, 22).Fill(Leaf(804, 780, 150, 86, -30), "#38A65D").Line(Leaf(804, 780, 150, 86, -30), Brush.Ink, 20).Fill(Circle(800, 420, 58), "#F7CF42").Line(Circle(800, 420, 58), Brush.Ink, 20);
+            b.Line(Circle(410, 480, 52), "#5B76C8", 20);
+            b.Line(Curve(762, 590, 774, 720, 762, 860), Brush.Ink, 22).Fill(Leaf(766, 780, 150, 86, -30), "#38A65D").Line(Leaf(766, 780, 150, 86, -30), Brush.Ink, 20).Fill(Circle(762, 420, 58), "#F7CF42").Line(Circle(762, 420, 58), Brush.Ink, 20);
         }),
         ("mirror-magic", "Mirror Magic", b =>
         {

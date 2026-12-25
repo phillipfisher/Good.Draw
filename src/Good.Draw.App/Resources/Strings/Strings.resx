@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Titles, prompts and shape names of the bundled art are in the content catalog and can be translated here by their keys. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo last mark</value></data>
+  <data name="Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="More" xml:space="preserve"><value>More</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="On" xml:space="preserve"><value>on</value></data>
+  <data name="Off" xml:space="preserve"><value>off</value></data>
+  <data name="Selected" xml:space="preserve"><value>selected</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Trash" xml:space="preserve"><value>Trash</value></data>
+  <data name="Continue" xml:space="preserve"><value>Continue</value></data>
+  <data name="All" xml:space="preserve"><value>All</value></data>
+  <data name="FreeDraw" xml:space="preserve"><value>Free Draw</value></data>
+  <data name="ColoringBook" xml:space="preserve"><value>Coloring Book</value></data>
+  <data name="LearnToDraw" xml:space="preserve"><value>Learn to Draw</value></data>
+  <data name="MirrorMagic" xml:space="preserve"><value>Mirror Magic</value></data>
+  <data name="StampsStickers" xml:space="preserve"><value>Stamps &amp; Stickers</value></data>
+  <data name="MyGallery" xml:space="preserve"><value>My Gallery</value></data>
+  <data name="OneDrawing" xml:space="preserve"><value>1 drawing</value></data>
+  <data name="DrawingsFormat" xml:space="preserve"><value>{0} drawings</value></data>
+  <data name="Drawing" xml:space="preserve"><value>Drawing</value></data>
+  <data name="StickerPicture" xml:space="preserve"><value>Sticker picture</value></data>
+  <data name="Brush" xml:space="preserve"><value>Brush</value></data>
+  <data name="Crayon" xml:space="preserve"><value>Crayon</value></data>
+  <data name="Marker" xml:space="preserve"><value>Marker</value></data>
+  <data name="Pencil" xml:space="preserve"><value>Pencil</value></data>
+  <data name="Rainbow" xml:space="preserve"><value>Rainbow</value></data>
+  <data name="Eraser" xml:space="preserve"><value>Eraser</value></data>
+  <data name="Fill" xml:space="preserve"><value>Fill</value></data>
+  <data name="Sticker" xml:space="preserve"><value>Sticker</value></data>
+  <data name="Hand" xml:space="preserve"><value>Move paper</value></data>
+  <data name="Small" xml:space="preserve"><value>Small</value></data>
+  <data name="Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Large" xml:space="preserve"><value>Large</value></data>
+  <data name="AllColors" xml:space="preserve"><value>Colors</value></data>
+  <data name="CustomColor" xml:space="preserve"><value>Your own color</value></data>
+  <data name="ColorFormat" xml:space="preserve"><value>Color: {0}</value></data>
+  <data name="Recent" xml:space="preserve"><value>Recent</value></data>
+  <data name="Hue" xml:space="preserve"><value>Color</value></data>
+  <data name="Strength" xml:space="preserve"><value>Strength</value></data>
+  <data name="Lightness" xml:space="preserve"><value>Lightness</value></data>
+  <data name="UseColor" xml:space="preserve"><value>Use this color</value></data>
+  <data name="Fit" xml:space="preserve"><value>Fit paper</value></data>
+  <data name="ZoomIn" xml:space="preserve"><value>Closer</value></data>
+  <data name="ZoomOut" xml:space="preserve"><value>Farther</value></data>
+  <data name="View" xml:space="preserve"><value>View</value></data>
+  <data name="PaperColor" xml:space="preserve"><value>Paper color</value></data>
+  <data name="PaperShape" xml:space="preserve"><value>Paper shape</value></data>
+  <data name="NewPaper" xml:space="preserve"><value>Start on new paper</value></data>
+  <data name="Square" xml:space="preserve"><value>Square</value></data>
+  <data name="Tall" xml:space="preserve"><value>Tall</value></data>
+  <data name="Wide" xml:space="preserve"><value>Wide</value></data>
+  <data name="StayInLines" xml:space="preserve"><value>Stay in the lines</value></data>
+  <data name="ColorShape" xml:space="preserve"><value>Color a shape</value></data>
+  <data name="Pattern" xml:space="preserve"><value>Pattern</value></data>
+  <data name="Guides" xml:space="preserve"><value>Guide lines</value></data>
+  <data name="Trace" xml:space="preserve"><value>Trace</value></data>
+  <data name="Guide" xml:space="preserve"><value>Guide</value></data>
+  <data name="Example" xml:space="preserve"><value>Example</value></data>
+  <data name="StepFormat" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Choose" xml:space="preserve"><value>Choose</value></data>
+  <data name="ChooseSticker" xml:space="preserve"><value>Choose a sticker</value></data>
+  <data name="OneColor" xml:space="preserve"><value>One color, like a stamp</value></data>
+  <data name="Place" xml:space="preserve"><value>Place</value></data>
+  <data name="PlacedFormat" xml:space="preserve"><value>{0} placed: {1}</value></data>
+  <data name="Turn" xml:space="preserve"><value>Turn</value></data>
+  <data name="TurnedFormat" xml:space="preserve"><value>Turned {0}°</value></data>
+  <data name="TopLeft" xml:space="preserve"><value>Top left</value></data>
+  <data name="Top" xml:space="preserve"><value>Top</value></data>
+  <data name="TopRight" xml:space="preserve"><value>Top right</value></data>
+  <data name="Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Center" xml:space="preserve"><value>Center</value></data>
+  <data name="Right" xml:space="preserve"><value>Right</value></data>
+  <data name="BottomLeft" xml:space="preserve"><value>Bottom left</value></data>
+  <data name="Bottom" xml:space="preserve"><value>Bottom</value></data>
+  <data name="BottomRight" xml:space="preserve"><value>Bottom right</value></data>
+  <data name="SavePng" xml:space="preserve"><value>Save as a picture</value></data>
+  <data name="ExportDone" xml:space="preserve"><value>The picture was saved.</value></data>
+  <data name="ExportFailed" xml:space="preserve"><value>The picture could not be saved. Your drawing is still in My Gallery.</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear drawing</value></data>
+  <data name="ClearMessage" xml:space="preserve"><value>Remove everything you added? You can undo this.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="Finished" xml:space="preserve"><value>Finished</value></data>
+  <data name="FinishedSaved" xml:space="preserve"><value>Finished and saved</value></data>
+  <data name="InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>This drawing is not saved yet</value></data>
+  <data name="TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="LeaveMessage" xml:space="preserve"><value>It could not be saved. If you leave now, your latest changes are lost.</value></data>
+  <data name="LeaveAnyway" xml:space="preserve"><value>Leave anyway</value></data>
+  <data name="ViewInGallery" xml:space="preserve"><value>View in gallery</value></data>
+  <data name="NewDrawing" xml:space="preserve"><value>New drawing</value></data>
+  <data name="KeepDrawing" xml:space="preserve"><value>Keep drawing</value></data>
+  <data name="PaperFormat" xml:space="preserve"><value>Paper: {0}</value></data>
+  <data name="PaperHint" xml:space="preserve"><value>Draw with a finger, pen or mouse. Named shapes and sticker places are in the tools.</value></data>
+  <data name="CannotOpen" xml:space="preserve"><value>This cannot be opened</value></data>
+  <data name="RecoveredMessage" xml:space="preserve"><value>The newest version was damaged, so an earlier one was opened.</value></data>
+  <data name="NewerMessage" xml:space="preserve"><value>This was made with a newer version of Good Draw. Update the app to open it.</value></data>
+  <data name="DamagedMessage" xml:space="preserve"><value>This drawing is damaged. Its file was kept and nothing was changed.</value></data>
+  <data name="ContentMessage" xml:space="preserve"><value>This picture could not be loaded. Installing the app again should repair it.</value></data>
+  <data name="GalleryMessage" xml:space="preserve"><value>Your drawings cannot be read right now. Nothing was changed.</value></data>
+  <data name="ChangeFailed" xml:space="preserve"><value>That did not work. Nothing was lost; please try again.</value></data>
+  <data name="GalleryEmpty" xml:space="preserve"><value>Make your first drawing</value></data>
+  <data name="NothingHere" xml:space="preserve"><value>Nothing here yet</value></data>
+  <data name="TrashEmpty" xml:space="preserve"><value>The Trash is empty</value></data>
+  <data name="UnknownDrawing" xml:space="preserve"><value>Drawing</value></data>
+  <data name="CanBeRecovered" xml:space="preserve"><value>Can be recovered</value></data>
+  <data name="NewerVersion" xml:space="preserve"><value>Needs an update</value></data>
+  <data name="Damaged" xml:space="preserve"><value>Damaged</value></data>
+  <data name="MoreForFormat" xml:space="preserve"><value>More for {0}</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="DeleteForever" xml:space="preserve"><value>Delete forever</value></data>
+  <data name="DeleteForeverFormat" xml:space="preserve"><value>Delete “{0}” forever? This cannot be undone.</value></data>
+  <data name="ConflictMessage" xml:space="preserve"><value>My Gallery already has a drawing with this identity. Both copies were kept.</value></data>
+  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="RenameMessage" xml:space="preserve"><value>A new name for this drawing</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="CopyFormat" xml:space="preserve"><value>{0} copy</value></data>
+  <data name="MoveToTrash" xml:space="preserve"><value>Move to Trash</value></data>
+  <data name="TrashMessage" xml:space="preserve"><value>Move this drawing to Trash? You can restore it.</value></data>
+  <data name="LittleHands" xml:space="preserve"><value>Little Hands</value></data>
+  <data name="LittleHandsNote" xml:space="preserve"><value>Bigger buttons and fewer choices at once. Nothing is taken away.</value></data>
+  <data name="ToolsLeft" xml:space="preserve"><value>Tools on the left</value></data>
+  <data name="ToolsLeftNote" xml:space="preserve"><value>On wide screens</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="System" xml:space="preserve"><value>Like this device</value></data>
+  <data name="Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ReduceMotion" xml:space="preserve"><value>Reduce motion</value></data>
+  <data name="ReduceMotionNote" xml:space="preserve"><value>Your device's own setting is always followed too.</value></data>
+  <data name="YourThings" xml:space="preserve"><value>Your things</value></data>
+  <data name="AvatarFrames" xml:space="preserve"><value>Avatar frames</value></data>
+  <data name="StorageFormat" xml:space="preserve"><value>Drawings use {0} MB, Trash {1} MB. Trash is never emptied for you.</value></data>
+  <data name="Help" xml:space="preserve"><value>Help</value></data>
+  <data name="HelpText" xml:space="preserve"><value>One finger draws, two fingers move and zoom the paper. Drawings save themselves. Undo works while a drawing is open; after closing it, the picture stays as it is. With a mouse, use the wheel to zoom and the middle button to move.</value></data>
+  <data name="About" xml:space="preserve"><value>About</value></data>
+  <data name="AboutFormat" xml:space="preserve"><value>Good Draw {0}. Free software under the GNU AGPL 3.0. Good games. No ads. No strings attached. Your drawings stay on this device.</value></data>
+  <data name="GoodFamilyNote" xml:space="preserve"><value>Players, PINs and play time are managed in the free Good Family app. It is optional.</value></data>
+  <data name="OpenGoodFamily" xml:space="preserve"><value>Open Good Family</value></data>
+  <data name="GoodFamilyMissing" xml:space="preserve"><value>Good Family is not installed on this device.</value></data>
+  <data name="SourceCode" xml:space="preserve"><value>Source code</value></data>
+  <data name="Tier_simple" xml:space="preserve"><value>Simple</value></data>
+  <data name="Tier_classic" xml:space="preserve"><value>Classic</value></data>
+  <data name="Tier_detailed" xml:space="preserve"><value>Detailed</value></data>
+  <data name="Tier_first-shapes" xml:space="preserve"><value>First Shapes</value></data>
+  <data name="Tier_fun-shapes" xml:space="preserve"><value>Fun Shapes</value></data>
+  <data name="Tier_a-little-detail" xml:space="preserve"><value>A Little Detail</value></data>
+  <data name="Category_animals" xml:space="preserve"><value>Animals</value></data>
+  <data name="Category_nature" xml:space="preserve"><value>Nature</value></data>
+  <data name="Category_everyday" xml:space="preserve"><value>Everyday</value></data>
+  <data name="Category_seasons" xml:space="preserve"><value>Seasons</value></data>
+  <data name="Category_patterns" xml:space="preserve"><value>Patterns</value></data>
+  <data name="Category_space-magic" xml:space="preserve"><value>Space &amp; Magic</value></data>
+  <data name="Category_celebrations" xml:space="preserve"><value>Celebrations</value></data>
+</root>
