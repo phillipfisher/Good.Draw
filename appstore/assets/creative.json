@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "images": {
+    "header": "10a09aca2a430b247069f7626b351d81e829c6185fc92bb4f2694f420d3b6e06",
+    "search": "eaf06d66d011935d8af465e6d67f5f5d7314bda52debc3edc3708314c2bc57f9"
+  },
+  "capture": {
+    "screen": "iPad 03-coloring",
+    "sha256": "1b545022c06b4675983022fb7c75ede6a5004f6e16135d86af93d44d70437e0a"
+  }
+}
