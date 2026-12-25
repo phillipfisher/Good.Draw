@@ -14,7 +14,7 @@
     <!-- Registered with Apple. Android and Windows keep a development ID until the owner registers theirs; see docs/RELEASE.md. -->
     <ApplicationId>com.phillipfisher.gooddraw</ApplicationId>
     <ApplicationId Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'ios'">com.phillipfisher.gooddraw.dev</ApplicationId>
-    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>

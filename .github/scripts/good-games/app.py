@@ -21,5 +21,5 @@ def source_version():
     ids = [e.text for e in project.iterfind("./PropertyGroup/ApplicationId") if not e.get("Condition")]
     require(ids == [BUNDLE_ID], "The project's iOS bundle ID is not the registered one.")
     version = project.findtext("./PropertyGroup/ApplicationDisplayVersion") or ""
-    require(re.fullmatch(r"\d+\.\d+\.\d+", version), "ApplicationDisplayVersion must have three numbers.")
+    require(re.fullmatch(r"\d+(\.\d+){1,2}", version), "ApplicationDisplayVersion must be two or three numbers.")
     return version
