@@ -11,7 +11,8 @@ import app_store
 from app_store import check, one, path_of
 
 ASSETS = app.ROOT / "appstore/assets"
-SIZES = {"iphone": (1206, 2622), "ipad": (2048, 2732)}
+# Apple requires the large iPhone display and the 13-inch iPad; smaller ones reuse them.
+SIZES = {"iphone": (1320, 2868), "ipad": (2048, 2732)}
 PLACEMENT = "APP_SCREENSHOT"
 CATEGORY = "APP_SCREENSHOTS_AND_PREVIEWS"
 READY = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "WAITING_FOR_REVIEW", "IN_REVIEW", "ACCEPTED", "APPROVED"}
@@ -54,7 +55,7 @@ def target(catalog, image):
     groups = {m["placementGroupId"]: specs & set(m["specs"]) for m in kind["specMappings"]
               if m["placementGroupId"] in limits and image["device"].upper() in m["placementGroupId"] and specs & set(m["specs"])}
     if len(groups) > 1:
-        preferred = ("IPHONE_DYNAMIC_ISLAND_MEDIUM",) if image["device"] == "iphone" else ("LARGE", "13")
+        preferred = ("IPHONE_DYNAMIC_ISLAND_LARGE",) if image["device"] == "iphone" else ("LARGE", "13")
         groups = {g: s for g, s in groups.items() if any(p in g for p in preferred)}
     group = one(list(groups), f"Apple placement for {image['device']} {width}x{height}")
     return group, groups[group], limits[group]

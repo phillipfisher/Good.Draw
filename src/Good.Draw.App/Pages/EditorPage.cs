@@ -40,6 +40,7 @@ public sealed partial class EditorPage : PlayerPage, IOpenWork, ICanvasActions
         LoadChoices();
         _surface.PaintSurface += OnPaint;
         _surface.Touch += OnTouch;
+        FingerPath.Follow(_surface, OnFingerMoved);
         BuildPage();
         Loaded += (_, _) => Attach();
         Unloaded += (_, _) => Detach();
@@ -256,6 +257,14 @@ public sealed partial class EditorPage : PlayerPage, IOpenWork, ICanvasActions
 
     void ICanvasActions.ViewChanged() => _surface.InvalidateSurface();
 
+    private void OnFingerMoved(long id, Pt at)
+    {
+        if (IsAlive && !_blocked)
+        {
+            _gestures.Move(id, at);
+        }
+    }
+
     private void OnTouch(object? sender, SKTouchEventArgs e)
     {
         if (!IsAlive || _blocked)
@@ -270,7 +279,11 @@ public sealed partial class EditorPage : PlayerPage, IOpenWork, ICanvasActions
                 _gestures.Down(e.Id, at, e.MouseButton == SKMouseButton.Middle || (e.DeviceType == SKTouchDeviceType.Mouse && Shortcuts.IsSpaceDown) ? PointerKind.Pan : PointerKind.Draw);
                 break;
             case SKTouchAction.Moved:
-                _gestures.Move(e.Id, at);
+                if (!FingerPath.IsSupported)
+                {
+                    _gestures.Move(e.Id, at);
+                }
+
                 break;
             case SKTouchAction.Released:
                 _gestures.Up(e.Id, at);

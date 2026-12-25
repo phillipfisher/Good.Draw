@@ -191,7 +191,7 @@ public sealed class GalleryPage : PlayerPage
             rows.Add(Row(Icons.Restore, Strings.Restore, "restore", () => ChangeAsync(() => Player.Store.RestoreAsync(id))));
             rows.Add(Row(Icons.Trash, Strings.DeleteForever, "delete-forever", async () =>
             {
-                if (await ConfirmAsync(Strings.DeleteForever, Text.Format(Strings.DeleteForeverFormat, tile.Title), Strings.DeleteForever))
+                if (await ConfirmDeleteAsync(Strings.DeleteForever, tile.Title, Text.Format(Strings.DeleteForeverFormat, tile.Title)))
                 {
                     await ChangeAsync(() => Player.Store.DeleteForeverAsync(id));
                 }
@@ -215,7 +215,7 @@ public sealed class GalleryPage : PlayerPage
 
             rows.Add(Row(Icons.Trash, Strings.MoveToTrash, "move-to-trash", async () =>
             {
-                if (await ConfirmAsync(Strings.MoveToTrash, Strings.TrashMessage, Strings.MoveToTrash))
+                if (await ConfirmDeleteAsync(Strings.MoveToTrash, tile.Title, Strings.TrashMessage))
                 {
                     await ChangeAsync(() => Player.Store.TrashAsync(id));
                 }

@@ -14,6 +14,10 @@ The observed portfolio registry reserves `good-draw`; Good.Frame runtime catalog
 
 In Good.Frame, add permanent ID ledger entry and roster record, bump revision from current value by 1, run catalog tests and check Family refresh and bundled snapshot behavior as appropriate; no invented store links, no status released until live evidence. Good.Games registry remains its own owner-controlled record. Good.Frame docs currently specify PR for catalog maintenance; only the separately assigned maintainer follows that repo's then-current workflow. This handoff does not edit either repo. Engineering may implement against reserved `good-draw` in local tests, but passing the roster and signed cross-app gate is mandatory before release; do not register another game's ID.
 
+## Prevent In-Game Deletes
+
+Follows [Good Family's guide](https://github.com/phillipfisher/Good.Family/blob/main/docs/DELETE-PROTECTION.md). Move to Trash, Delete forever and Clear drawing go through `PlayerPage.ConfirmDeleteAsync`, which asks `FamilyDeleteGuard` first and then shows the usual question. The buttons look the same for every player. Undo, the eraser, Restore, Duplicate and changing paper never ask. Any new action that destroys art must use the same method.
+
 ## Composition and actual callback surface
 
 At snapshot, use Good.Frame package only (brings Good.Family.Client/Core/Storage). Verify before writing:

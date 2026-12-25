@@ -18,7 +18,7 @@ import store_image
 OUT, DEVICE = Path(os.environ["CAPTURE_DIR"]), os.environ["CAPTURE_DEVICE"]
 SIZE = SIZES[{"iphone": "iphone", "ipad-13": "ipad"}[DEVICE]]
 # Models whose screen has exactly the size the store set needs.
-MODELS = {"iphone": ("iPhone 17 Pro", "iPhone 17", "iPhone 16 Pro"), "ipad-13": ("iPad Air 13-inch (M4)", "iPad Air 13-inch (M3)", "iPad Air 13-inch (M2)")}[DEVICE]
+MODELS = {"iphone": ("iPhone 18 Pro Max", "iPhone 17 Pro Max", "iPhone 16 Pro Max"), "ipad-13": ("iPad Air 13-inch (M4)", "iPad Air 13-inch (M3)", "iPad Air 13-inch (M2)")}[DEVICE]
 SERVER = "http://127.0.0.1:4723"
 ELEMENT = "element-6066-11e4-a52e-4f735466cecf"
 # Screens in the order they are reached. Those with a headline also become store images.
@@ -130,12 +130,12 @@ def paper():
     return x + (w - side) / 2, y + (h - side) / 2, side
 
 
-def touch(points, milliseconds=45):
+def touch(points, milliseconds=45, rest=200):
     """One finger along points given as fractions of the paper. It rests a moment first, because a slow runner can miss the start of a quick stroke."""
     left, top, side = paper()
     move = [{"type": "pointerMove", "duration": 0 if i == 0 else milliseconds, "x": round(left + x * side), "y": round(top + y * side)} for i, (x, y) in enumerate(points)]
     wd("POST", "/actions", {"actions": [{"type": "pointer", "id": "finger", "parameters": {"pointerType": "touch"},
-                                        "actions": [move[0], {"type": "pointerDown", "button": 0}, {"type": "pause", "duration": 200}, *move[1:], {"type": "pointerUp", "button": 0}]}]})
+                                        "actions": [move[0], {"type": "pointerDown", "button": 0}, {"type": "pause", "duration": rest}, *move[1:], {"type": "pointerUp", "button": 0}]}]})
     time.sleep(.4)
 
 
@@ -207,17 +207,11 @@ class Capture:
         tap("tool-brush")
         tap("size-large")
         color("green")
-        hill = [(i / 24, .74 - .07 * math.sin(i / 24 * math.pi * 1.6)) for i in range(25)]
-        touch(hill)
+        touch([(i / 24, .74 - .07 * math.sin(i / 24 * math.pi * 1.6)) for i in range(25)])
         tap("tool-fill")
         dot(.5, .93)
         color("sky")
         dot(.5, .08)
-        # Once more over the edges, where fill stops at the soft rim of the line.
-        tap("tool-brush")
-        color("green")
-        for shift in (-.006, .008):
-            touch([(x, y + shift) for x, y in hill])
         tap("tool-rainbow")
         touch(arc(.5, .66, .34, 200, 340))
         touch(arc(.5, .66, .27, 200, 340))
@@ -293,6 +287,15 @@ class Capture:
 
         tap("settings")
         self.shoot("09-settings", "little-hands", "frames")
+        self.home(1)
+
+        # Not for the store: quick circles must stay round and closed.
+        self.open_mode("free-draw")
+        tap("tool-brush")
+        for x, y, speed in ((.27, .27, 16), (.73, .27, 10), (.27, .73, 6), (.73, .73, 3)):
+            touch(arc(x, y, .18, 0, 365, steps=48), milliseconds=speed, rest=0)
+        saved()
+        self.shoot("10-quick-strokes", "undo")
 
     # ---- the simulator ----
 

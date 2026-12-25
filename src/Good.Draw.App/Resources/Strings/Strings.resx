@@ -164,4 +164,5 @@
   <data name="Category_patterns" xml:space="preserve"><value>Patterns</value></data>
   <data name="Category_space-magic" xml:space="preserve"><value>Space &amp; Magic</value></data>
   <data name="Category_celebrations" xml:space="preserve"><value>Celebrations</value></data>
+  <data name="DeleteActionFormat" xml:space="preserve"><value>{0}: {1}</value></data>
 </root>

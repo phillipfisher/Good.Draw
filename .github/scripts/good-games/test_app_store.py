@@ -182,19 +182,19 @@ class ImageTests(unittest.TestCase):
             images.png_size(png((1, 1), 6))
 
     def catalog(self, groups):
-        return {"imageSpecs": [{"specId": "s", "dimensions": {"minWidth": 1206, "maxWidth": 1206, "minHeight": 2622, "maxHeight": 2622}, "fileExtensions": ["png"], "maxFileSize": 10 ** 7}],
+        return {"imageSpecs": [{"specId": "s", "dimensions": {"minWidth": 1320, "maxWidth": 1320, "minHeight": 2868, "maxHeight": 2868}, "fileExtensions": ["png"], "maxFileSize": 10 ** 7}],
                 "features": [{"featureId": "APP_STORE_VERSIONS", "placementPolicies": [{"placementType": images.PLACEMENT, "groupLimits": [{"groupIds": groups, "maxCount": 10}]}]}],
                 "placementTypes": [{"placementTypeId": images.PLACEMENT, "acceptsAssetCategories": [images.CATEGORY], "specMappings": [{"placementGroupId": g, "specs": ["s"]} for g in groups]}]}
 
     def test_placement_must_be_unambiguous(self):
-        image = {"size": (1206, 2622), "device": "iphone", "content": b"x"}
-        self.assertEqual(images.target(self.catalog(["IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE", "IPAD_LARGE", "IPHONE_OLD"]), image)[0], "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE")
+        image = {"size": (1320, 2868), "device": "iphone", "content": b"x"}
+        self.assertEqual(images.target(self.catalog(["IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE", "IPAD_LARGE", "IPHONE_OLD"]), image)[0], "IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE")
         for groups in (["IPAD_LARGE"], ["IPHONE_A", "IPHONE_B"]):
             with self.assertRaises(ValueError):
                 images.target(self.catalog(groups), image)
 
     def test_other_screenshots_are_left_alone(self):
-        image = {"size": (1206, 2622), "device": "iphone", "content": b"x", "name": "new", "file": "a.png"}
+        image = {"size": (1320, 2868), "device": "iphone", "content": b"x", "name": "new", "file": "a.png"}
         api = mock.Mock()
         api.request.side_effect = [{"data": item("appAssetLibraries", "l")}, {"data": [item("ref", "r", **self.catalog(["IPHONE_X"]))]}]
         api.list.side_effect = [[item("appStoreVersionLocalizations", "vl", locale="en-US")], [item("appAssetLibraryImages", "old", referenceName="hers")],

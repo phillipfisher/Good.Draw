@@ -1,4 +1,5 @@
 using Good.Family.Client;
+using Good.Family.Client.Views;
 using Good.Frame.Controls;
 
 namespace Good.Draw.App.Pages;
@@ -99,4 +100,13 @@ public abstract class PlayerPage : ContentPage
     /// <summary>False when the player said no, or when the session ended while the question was open.</summary>
     protected async Task<bool> ConfirmAsync(string title, string message, string yes) =>
         Player.IsOpen && await DisplayAlertAsync(title, message, yes, Strings.Cancel) && Player.IsOpen;
+
+    /// <summary>
+    /// For everything that destroys art. A player with Prevent In-Game Deletes needs the Family PIN each time;
+    /// after that, or at once for everybody else, the usual question follows.
+    /// </summary>
+    protected async Task<bool> ConfirmDeleteAsync(string title, string art, string message) =>
+        Player.IsOpen
+        && await IPlatformApplication.Current!.Services.GetRequiredService<FamilyDeleteGuard>().AllowAsync(this, Text.Format(Strings.DeleteActionFormat, title, art))
+        && await ConfirmAsync(title, message, title);
 }

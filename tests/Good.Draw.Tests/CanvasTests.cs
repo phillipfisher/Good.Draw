@@ -264,6 +264,46 @@ public sealed class CanvasTests
     }
 
     [Fact]
+    public void Fill_LeavesNoSeamBesideASoftLine()
+    {
+        using var art = Blank();
+        art.Stroke(Style(ToolKind.Brush, ToolSize.Medium, color: Red), new Pt(0, 90), new Pt(256, 150));
+        var before = Enumerable.Range(0, 256).Select(y => art.At(128, y)).ToArray();
+        Assert.True(art.Fill(new Pt(128, 250), Red));
+
+        // From the middle of the line down to the bottom everything is the one color.
+        var paint = art.Paint();
+        for (var x = 20; x < 236; x++)
+        {
+            for (var y = 90 + (x * 60 / 256); y < 256; y++)
+            {
+                Assert.Equal(Pixels.Opaque(Red), paint[(y * 256) + x]);
+            }
+        }
+
+        // The other side of the line is as it was.
+        Assert.Equal(before[..118], Enumerable.Range(0, 118).Select(y => art.At(128, y)));
+        Assert.True(art.Undo());
+        Assert.Equal(before, Enumerable.Range(0, 256).Select(y => art.At(128, y)));
+    }
+
+    [Fact]
+    public void Fill_KeepsTheLineItMeets()
+    {
+        using var art = Blank();
+        art.Stroke(Style(ToolKind.Brush, ToolSize.Medium, color: Blue), new Pt(0, 90), new Pt(256, 150));
+        art.Fill(new Pt(128, 250), Red);
+        Assert.Equal(Pixels.Opaque(Blue), art.At(125, 120));
+        // Between them are only mixes of blue and red: no trace of the white paper.
+        for (var y = 121; y < 256; y++)
+        {
+            var p = art.At(125, y);
+            Assert.Equal(255u, p >> 24);
+            Assert.True(((p >> 8) & 255) <= Math.Max(Red.G, Blue.G) + 3u, $"{p:X8} at {y}");
+        }
+    }
+
+    [Fact]
     public void Fill_InsideAClosedLoopDoesNotLeak()
     {
         using var art = Blank();

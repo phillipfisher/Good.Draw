@@ -25,6 +25,12 @@ public sealed unsafe class ArtCanvas : IDisposable
     private const int Tile = 128;
     private const uint InkGuard = 128;
     private const int FillTolerance = 12;
+
+    /// <summary>Lines have a soft rim of up to two pixels, which fill recolors.</summary>
+    private const int Rim = 2;
+
+    /// <summary>A rim needs a clear line behind it. Below this it is a gradient of the scene, which stays as it is.</summary>
+    private const int RimContrast = 40;
     private static readonly Rgb[] RainbowColors =
         [.. new[] { "#E84E4D", "#F28A35", "#F7CF42", "#38A65D", "#26C6DA", "#365CC4", "#935AC1", "#F184AD" }.Select(Rgb.Parse)];
 
@@ -265,6 +271,8 @@ public sealed unsafe class ArtCanvas : IDisposable
 
         var (area, bounds) = Flood((int)at.X, (int)at.Y);
         var value = Pixels.Opaque(color);
+        var rim = SoftRim(area, bounds, Pixels.Span(Display)[((int)at.Y * Width) + (int)at.X], value);
+        bounds = new PixelRect(bounds.Left - Rim, bounds.Top - Rim, bounds.Right + Rim, bounds.Bottom + Rim).Clip(Width, Height);
         return Change(bounds, Paper, rect =>
         {
             var paint = Pixels.Span(_paint);
@@ -275,6 +283,10 @@ public sealed unsafe class ArtCanvas : IDisposable
                     if (area[i])
                     {
                         paint[i] = value;
+                    }
+                    else if (rim.TryGetValue(i, out var mixed))
+                    {
+                        paint[i] = mixed;
                     }
                 }
             }
@@ -647,6 +659,89 @@ public sealed unsafe class ArtCanvas : IDisposable
 
         return (area, bounds);
     }
+
+    /// <summary>
+    /// The half-transparent edge pixels of the lines around a filled area. They are a mix of the line and the old
+    /// color, so without this a thin seam of the old color stays between the line and the fill.
+    /// </summary>
+    private Dictionary<int, uint> SoftRim(bool[] area, PixelRect bounds, uint seed, uint fill)
+    {
+        var source = Pixels.Span(Display);
+        var rim = new Dictionary<int, uint>();
+        for (var y = Math.Max(0, bounds.Top - Rim); y < Math.Min(Height, bounds.Bottom + Rim); y++)
+        {
+            for (var x = Math.Max(0, bounds.Left - Rim); x < Math.Min(Width, bounds.Right + Rim); x++)
+            {
+                var i = (y * Width) + x;
+                if (area[i] || Similar(source[i], seed) || DistanceTo(area, x, y) is not { } distance)
+                {
+                    continue;
+                }
+
+                // The line itself is the pixel nearby that differs most from the old color.
+                var reach = Rim + 1 - distance;
+                uint line = source[i];
+                var contrast = Difference(line, seed);
+                for (var v = Math.Max(0, y - reach); v <= Math.Min(Height - 1, y + reach); v++)
+                {
+                    for (var u = Math.Max(0, x - reach); u <= Math.Min(Width - 1, x + reach); u++)
+                    {
+                        if (Difference(source[(v * Width) + u], seed) is var d && d > contrast)
+                        {
+                            (line, contrast) = (source[(v * Width) + u], d);
+                        }
+                    }
+                }
+
+                var share = Difference(source[i], seed);
+                if (contrast >= RimContrast && share < contrast && Near(source[i], Mix(seed, line, share, contrast), 2 * FillTolerance))
+                {
+                    rim[i] = Mix(fill, line, share, contrast);
+                }
+            }
+        }
+
+        return rim;
+    }
+
+    /// <summary>1 or 2 when the filled area is that close, otherwise null.</summary>
+    private int? DistanceTo(bool[] area, int x, int y)
+    {
+        for (var distance = 1; distance <= Rim; distance++)
+        {
+            for (var v = Math.Max(0, y - distance); v <= Math.Min(Height - 1, y + distance); v++)
+            {
+                for (var u = Math.Max(0, x - distance); u <= Math.Min(Width - 1, x + distance); u++)
+                {
+                    if (area[(v * Width) + u])
+                    {
+                        return distance;
+                    }
+                }
+            }
+        }
+
+        return null;
+    }
+
+    private static int Difference(uint a, uint b) => Math.Max(Part(a, b, 0), Math.Max(Part(a, b, 8), Part(a, b, 16)));
+
+    private static int Part(uint a, uint b, int shift) => Math.Abs((int)((a >> shift) & 255) - (int)((b >> shift) & 255));
+
+    /// <summary>From <paramref name="a"/> to <paramref name="b"/> by share/whole. Both are opaque.</summary>
+    private static uint Mix(uint a, uint b, int share, int whole)
+    {
+        return 0xFF000000 | Channel(0) | Channel(8) | Channel(16);
+
+        uint Channel(int shift)
+        {
+            var from = (int)((a >> shift) & 255);
+            var to = (int)((b >> shift) & 255);
+            return (uint)(((from * (whole - share)) + (to * share) + (whole / 2)) / whole) << shift;
+        }
+    }
+
+    private static bool Near(uint a, uint b, int tolerance) => Difference(a, b) <= tolerance;
 
     private static bool Similar(uint a, uint b) => Near(a, b) && Near(a >> 8, b >> 8) && Near(a >> 16, b >> 16);
 

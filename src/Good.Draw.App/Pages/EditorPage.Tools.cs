@@ -754,7 +754,7 @@ public sealed partial class EditorPage
         column.Add(Build.Row(Icons.Clear, Strings.Clear, "clear", async () =>
         {
             Sheet.Close();
-            if (await ConfirmAsync(Strings.Clear, Strings.ClearMessage, Strings.Clear))
+            if (await ConfirmDeleteAsync(Strings.Clear, _art.Record.Title, Strings.ClearMessage))
             {
                 Apply(c => c.Clear());
             }
