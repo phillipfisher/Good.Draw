@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <title>Busy Bee — original coloring page direction</title>
+  <desc>Large bee with broad striped body, two wings, and a flower on white paper.</desc>
+  <rect width="800" height="800" fill="#ffffff"/>
+  <g stroke="#303345" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff">
+    <path d="M403 335 C344 228 226 184 213 253 C203 308 276 362 369 389Z"/>
+    <path d="M439 332 C461 211 580 168 601 234 C625 309 552 365 483 381Z"/>
+    <path d="M245 384 C269 305 355 284 432 307 C504 328 549 373 555 443 C561 521 475 562 389 552 C296 541 224 465 245 384Z"/>
+    <path d="M327 309 C278 353 285 484 347 542" fill="none"/>
+    <path d="M409 303 C368 366 377 506 427 552" fill="none"/>
+    <ellipse cx="541" cy="398" rx="88" ry="83"/>
+    <path d="M535 319 Q526 276 503 259 M576 325 Q598 284 623 275" fill="none"/>
+    <circle cx="502" cy="258" r="6" fill="#303345" stroke="none"/>
+    <circle cx="624" cy="274" r="6" fill="#303345" stroke="none"/>
+    <circle cx="526" cy="385" r="7" fill="#303345" stroke="none"/>
+    <circle cx="570" cy="387" r="7" fill="#303345" stroke="none"/>
+    <path d="M536 416 Q550 433 567 416" fill="none" stroke-width="7"/>
+    <path d="M151 633 Q153 689 151 751" fill="none"/>
+    <path d="M151 690 Q91 646 73 687 Q103 724 151 706Z"/>
+    <path d="M151 715 Q215 650 233 701 Q204 741 151 727Z"/>
+    <path d="M153 544 Q96 503 78 554 Q66 590 118 604 Q72 627 96 661 Q125 683 155 642 Q186 682 221 658 Q251 626 197 603 Q247 583 233 550 Q210 514 153 544Z"/>
+    <circle cx="155" cy="601" r="32"/>
+    <path d="M0 754 Q96 741 186 754 Q300 772 402 752 Q500 735 604 751 Q703 770 800 749" fill="none"/>
+  </g>
+</svg>

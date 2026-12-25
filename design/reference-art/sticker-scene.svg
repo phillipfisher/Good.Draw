@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+ <title>Garden sticker scene — original visual reference</title>
+ <desc>Pastel garden with ample space and sample bee, flower, mushroom and leaf stickers.</desc>
+ <defs>
+   <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#E7F4FB"/><stop offset="1" stop-color="#FAF7F0"/></linearGradient>
+   <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#C4E3BB"/><stop offset="1" stop-color="#A5D2A2"/></linearGradient>
+ </defs>
+ <rect width="800" height="800" fill="url(#sky)"/>
+ <path d="M0 516 Q137 447 302 514 Q490 574 800 486 L800 800H0Z" fill="url(#grass)"/>
+ <path d="M142 800 Q216 710 292 696 Q362 680 445 720 Q510 743 567 800Z" fill="#E8E0D1"/>
+ <g fill="#F6F8F0" opacity=".92"><ellipse cx="108" cy="98" rx="78" ry="27"/><ellipse cx="165" cy="84" rx="60" ry="38"/><ellipse cx="680" cy="118" rx="79" ry="28"/><ellipse cx="636" cy="103" rx="44" ry="33"/></g>
+ <!-- Examples of flattened user placements; the art editor should keep these separate from the immutable scene base. -->
+ <g transform="translate(390 276) rotate(-13)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">
+  <ellipse cx="-35" cy="-38" rx="41" ry="28" fill="#BCEAF1"/>
+  <ellipse cx="36" cy="-38" rx="41" ry="28" fill="#BCEAF1"/>
+  <ellipse rx="68" ry="43" fill="#F7CF42"/>
+  <path d="M-27 -39 Q-41 0 -27 38 M8 -43Q-5 0 9 43" stroke="#343548" stroke-width="16" fill="none"/>
+  <circle cx="54" cy="3" r="34" fill="#F7CF42"/>
+  <g fill="#343548" stroke="none"><circle cx="47" cy="-1" r="4"/><circle cx="65" cy="-1" r="4"/></g>
+  <path d="M49 13Q56 20 63 12" fill="none" stroke="#343548" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g transform="translate(184 543)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">
+  <path d="M0 12Q-3 58 0 95" fill="none" stroke="#4D9569" stroke-width="12" stroke-linecap="round"/>
+  <path d="M0 75Q-55 26 -64 61Q-38 95 0 83Z" fill="#63B56E"/>
+  <path d="M0 77Q38 26 57 61Q36 97 0 87Z" fill="#63B56E"/>
+  <g fill="#F184AD"><ellipse cy="-39" rx="25" ry="37"/><ellipse transform="rotate(72)" cy="-39" rx="25" ry="37"/><ellipse transform="rotate(144)" cy="-39" rx="25" ry="37"/><ellipse transform="rotate(216)" cy="-39" rx="25" ry="37"/><ellipse transform="rotate(288)" cy="-39" rx="25" ry="37"/></g>
+  <circle r="29" fill="#F7CF42"/>
+ </g>
+ <g transform="translate(629 632)" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round">
+  <path d="M-18 -3 Q-15 40 -28 67 Q0 89 29 68 Q14 35 18 -3Z" fill="#F4E7CB"/>
+  <path d="M-74 5 Q-68 -70 0 -74 Q69 -70 75 5 Q52 32 0 25 Q-54 32 -74 5Z" fill="#E84E4D"/>
+  <circle cx="-29" cy="-34" r="11" fill="#FFF6E4" stroke="none"/><circle cx="22" cy="-26" r="14" fill="#FFF6E4" stroke="none"/>
+ </g>
+ <g transform="translate(510 520) rotate(23)" stroke="#fff" stroke-width="6"><path d="M0 45Q-60 2 0 -55Q61 -4 0 45Z" fill="#A5C94B"/><path d="M0 -38V53M0 0L-22 -17M0 14L25 -5" stroke="#4D9569" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+</svg>

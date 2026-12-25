@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+ <title>Three original Good Draw avatar frame directions</title>
+ <desc>First Splash, Curious Creator, and Rainbow Studio shown on neutral paper. Final transparent exports require individual source assets.</desc>
+ <rect width="960" height="320" fill="#FAF7F0"/>
+ <g transform="translate(160 160)">
+  <circle r="112" stroke="#365CC4" stroke-width="12" fill="none"/>
+  <g stroke="#FFFFFF" stroke-width="4"><circle cx="0" cy="-111" r="14" fill="#F7CF42"/><circle cx="79" cy="-79" r="12" fill="#F184AD"/><circle cx="111" cy="0" r="15" fill="#38A65D"/><circle cx="78" cy="78" r="11" fill="#26ADA6"/><circle cy="112" r="14" fill="#F28A35"/><circle cx="-80" cy="80" r="11" fill="#935AC1"/><circle cx="-111" r="15" fill="#E84E4D"/><circle cx="-78" cy="-78" r="11" fill="#63C5E8"/></g>
+ </g>
+ <g transform="translate(480 160)">
+  <circle r="112" stroke="#935AC1" stroke-width="12" fill="none"/>
+  <g fill="#F7CF42" stroke="#FFFFFF" stroke-width="3"><path d="M0 -132 L7 -118 22 -116 11 -105 14 -90 0 -98 -14 -90 -11 -105 -22 -116 -7 -118Z"/><path d="M0 132 L7 118 22 116 11 105 14 90 0 98 -14 90 -11 105 -22 116 -7 118Z"/></g>
+  <g transform="rotate(90)"><path d="M-10 -134 H10 V-95 L0 -83 -10 -95Z" fill="#26ADA6" stroke="#fff" stroke-width="3"/><path d="M-10 134 H10 V95 L0 83 -10 95Z" fill="#F184AD" stroke="#fff" stroke-width="3"/></g>
+ </g>
+ <g transform="translate(800 160)" fill="none" stroke-linecap="round">
+  <circle r="108" stroke="#365CC4" stroke-width="8"/>
+  <path d="M-126 0 A126 126 0 0 1 126 0" stroke="#E84E4D" stroke-width="8"/>
+  <path d="M-116 0 A116 116 0 0 1 116 0" stroke="#F7CF42" stroke-width="8"/>
+  <path d="M-106 0 A106 106 0 0 1 106 0" stroke="#38A65D" stroke-width="8"/>
+  <path d="M-96 0 A96 96 0 0 1 96 0" stroke="#63C5E8" stroke-width="8"/>
+  <g stroke="#fff" stroke-width="3"><rect x="-33" y="100" width="20" height="20" rx="5" fill="#F184AD" transform="rotate(-10)"/><rect x="-10" y="105" width="20" height="20" rx="5" fill="#935AC1"/><rect x="13" y="100" width="20" height="20" rx="5" fill="#26ADA6" transform="rotate(10)"/></g>
+ </g>
+</svg>

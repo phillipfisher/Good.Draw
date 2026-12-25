@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "status": "authoring-recipes-not-runtime-assets",
+  "catalogRevision": 1,
+  "coloringPages": [
+    {
+      "id": "busy-bee",
+      "title": "Busy Bee",
+      "revision": 1,
+      "artDirection": "One large smiling bee, oval body with two bold bands, two broad wings, face, a big flower and empty sky. Make antennae ink-only; no tiny holes.",
+      "tier": "simple",
+      "category": "animals",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "happy-whale",
+      "title": "Happy Whale",
+      "revision": 1,
+      "artDirection": "Friendly rounded whale with flipper, tail divided into two broad lobes, belly and two large spray drops; gentle ocean horizon.",
+      "tier": "simple",
+      "category": "animals",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "apple-basket",
+      "title": "Apple Basket",
+      "revision": 1,
+      "artDirection": "Three oversized apples with broad leaves, rounded basket with handle, two simple broad weave bands and clean backdrop.",
+      "tier": "simple",
+      "category": "everyday",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "little-turtle",
+      "title": "Little Turtle",
+      "revision": 1,
+      "artDirection": "One walking turtle, shell with four giant scutes, head, two broad visible feet, grass strip and sky.",
+      "tier": "simple",
+      "category": "animals",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "rainbow-clouds",
+      "title": "Rainbow Clouds",
+      "revision": 1,
+      "artDirection": "Five clearly closed broad rainbow bands between two puffy clouds, large sun, plain sky; keep bands near-equal thickness.",
+      "tier": "simple",
+      "category": "nature",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "cozy-house",
+      "title": "Cozy House",
+      "revision": 1,
+      "artDirection": "Small cottage with roof, chimney, door and two large square windows, wide lawn and single tree crown.",
+      "tier": "simple",
+      "category": "everyday",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "big-sunflower",
+      "title": "Big Sunflower",
+      "revision": 1,
+      "artDirection": "Central sunflower disk with six chunky petals, stem and two broad leaves against blank sky.",
+      "tier": "simple",
+      "category": "nature",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "snowy-friend",
+      "title": "Snowy Friend",
+      "revision": 1,
+      "artDirection": "Two-section rounded snowperson, simple cap, scarf and large mittens, foreground snow and sky; facial marks ink-only.",
+      "tier": "simple",
+      "category": "seasons",
+      "targetRegions": [
+        4,
+        12
+      ]
+    },
+    {
+      "id": "butterfly-meadow",
+      "title": "Butterfly Meadow",
+      "revision": 1,
+      "artDirection": "Large butterfly with four patterned wing lobes, four broad spots, body and antennae, three daisies and tall grass; no hairline petals.",
+      "tier": "classic",
+      "category": "animals",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "garden-snails",
+      "title": "Garden Snails",
+      "revision": 1,
+      "artDirection": "Two different friendly snails with broad spiral shell panels, mushrooms, leaves and small stones around open space.",
+      "tier": "classic",
+      "category": "animals",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "sailboat-bay",
+      "title": "Sailboat Bay",
+      "revision": 1,
+      "artDirection": "Sailboat with two patterned sails, hull stripe, flag, distant island, clouds and distinct rolling wave bands.",
+      "tier": "classic",
+      "category": "everyday",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "woodland-fox",
+      "title": "Woodland Fox",
+      "revision": 1,
+      "artDirection": "Curled fox, divided tail tip, cheek/chest patches, fern leaves, mushrooms, pine silhouettes and open woodland floor.",
+      "tier": "classic",
+      "category": "animals",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "tea-in-the-garden",
+      "title": "Tea in the Garden",
+      "revision": 1,
+      "artDirection": "Rounded teapot, two cups on saucers, three biscuits, a tablecloth with wide checker panels and little flower vase.",
+      "tier": "classic",
+      "category": "everyday",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "orchard-picnic",
+      "title": "Orchard Picnic",
+      "revision": 1,
+      "artDirection": "Apple tree with big fruits, picnic blanket, basket, rolling hills and drifting clouds; clear broad outlined shapes.",
+      "tier": "classic",
+      "category": "nature",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "autumn-porch",
+      "title": "Autumn Porch",
+      "revision": 1,
+      "artDirection": "Friendly front stoop with pumpkins, simple potted chrysanthemums, leaf piles, door panels and broad floorboards.",
+      "tier": "classic",
+      "category": "seasons",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "night-sky",
+      "title": "Night Sky",
+      "revision": 1,
+      "artDirection": "Crescent moon, planet with rings, constellation-like outlined stars, a pair of clouds and layered hill silhouettes.",
+      "tier": "classic",
+      "category": "nature",
+      "targetRegions": [
+        12,
+        28
+      ]
+    },
+    {
+      "id": "botanical-wreath",
+      "title": "Botanical Wreath",
+      "revision": 1,
+      "artDirection": "Circular wreath of alternating six-petal blooms, layered fern fronds, oval leaves and berries, balanced empty middle, individually labeled groups.",
+      "tier": "detailed",
+      "category": "patterns",
+      "targetRegions": [
+        28,
+        90
+      ]
+    },
+    {
+      "id": "ocean-coral",
+      "title": "Ocean Coral",
+      "revision": 1,
+      "artDirection": "Two reef fish, branching coral, anemone, kelp and shells in layered depth; each visible coral lobe/stripe is a deliberate closed region.",
+      "tier": "detailed",
+      "category": "animals",
+      "targetRegions": [
+        28,
+        90
+      ]
+    },
+    {
+      "id": "mountain-lake",
+      "title": "Mountain Lake",
+      "revision": 1,
+      "artDirection": "Layered mountain ridges, trees with separable boughs, small cabin, lake bands and reflected rounded shapes; avoid microtexture.",
+      "tier": "detailed",
+      "category": "nature",
+      "targetRegions": [
+        28,
+        90
+      ]
+    },
+    {
+      "id": "quilt-stars",
+      "title": "Quilt Stars",
+      "revision": 1,
+      "artDirection": "Symmetric patchwork: 3×3 blocks of diamonds, triangles and star units, crisp straight dividers with distinct region labels.",
+      "tier": "detailed",
+      "category": "patterns",
+      "targetRegions": [
+        28,
+        90
+      ]
+    },
+    {
+      "id": "hummingbird-bloom",
+      "title": "Hummingbird Bloom",
+      "revision": 1,
+      "artDirection": "Hovering hummingbird with clear layered feather sections, trumpet-shaped flower petals, curling leaves and vines.",
+      "tier": "detailed",
+      "category": "animals",
+      "targetRegions": [
+        28,
+        90
+      ]
+    },
+    {
+      "id": "holiday-window",
+      "title": "Holiday Window",
+      "revision": 1,
+      "artDirection": "Cozy decorated winter window with pane divisions, garland, stars, patterned ornaments, framed snowy village vista; no tiny lettering.",
+      "tier": "detailed",
+      "category": "seasons",
+      "targetRegions": [
+        28,
+        90
+      ]
+    },
+    {
+      "id": "flower-mosaic",
+      "title": "Flower Mosaic",
+      "revision": 1,
+      "artDirection": "Radial floral mosaic with outer alternating petals, arched leaves, geometric ring segments and generous central disk; clear region paths.",
+      "tier": "detailed",
+      "category": "patterns",
+      "targetRegions": [
+        28,
+        90
+      ]
+    },
+    {
+      "id": "old-town-garden",
+      "title": "Old Town Garden",
+      "revision": 1,
+      "artDirection": "Original small-town garden courtyard with patterned planters, cobblestone groups, shutter panels, arches, potted flowers and vines.",
+      "tier": "detailed",
+      "category": "everyday",
+      "targetRegions": [
+        28,
+        90
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "round-sun",
+      "title": "Sunny Day",
+      "revision": 1,
+      "tier": "first-shapes",
+      "steps": [
+        "Draw one big circle near the middle.",
+        "Add eight short rays around it.",
+        "Add two dot eyes and a smiling curve.",
+        "Add color and a little cloud if you like."
+      ]
+    },
+    {
+      "id": "little-fish",
+      "title": "Little Fish",
+      "revision": 1,
+      "tier": "first-shapes",
+      "steps": [
+        "Draw a wide oval for the body.",
+        "Add a triangle tail at one end.",
+        "Draw a small eye and curving gill.",
+        "Add a fin and a few bubbles."
+      ]
+    },
+    {
+      "id": "flower-bloom",
+      "title": "Flower Bloom",
+      "revision": 1,
+      "tier": "first-shapes",
+      "steps": [
+        "Draw a small circle near the top.",
+        "Draw six round petals around it.",
+        "Add a long stem and two leaves.",
+        "Color your flower any way you like."
+      ]
+    },
+    {
+      "id": "tiny-rocket",
+      "title": "Tiny Rocket",
+      "revision": 1,
+      "tier": "first-shapes",
+      "steps": [
+        "Draw a tall oval with a pointed top.",
+        "Add two simple fins near the base.",
+        "Draw a round window and base line.",
+        "Add a flame and a star."
+      ]
+    },
+    {
+      "id": "sleepy-cat",
+      "title": "Sleepy Cat",
+      "revision": 1,
+      "tier": "fun-shapes",
+      "steps": [
+        "Draw a round face.",
+        "Add two triangle ears with inner triangles.",
+        "Draw closed curved eyes and a little nose.",
+        "Add a big curled body and two paws.",
+        "Add a curled tail and a few whiskers."
+      ]
+    },
+    {
+      "id": "garden-turtle",
+      "title": "Garden Turtle",
+      "revision": 1,
+      "tier": "fun-shapes",
+      "steps": [
+        "Draw a wide shell dome and curved base.",
+        "Add a round head and neck.",
+        "Draw four little feet and a short tail.",
+        "Divide the shell into five broad shapes.",
+        "Add eyes, a smile and grass."
+      ]
+    },
+    {
+      "id": "sail-the-sea",
+      "title": "Sail the Sea",
+      "revision": 1,
+      "tier": "fun-shapes",
+      "steps": [
+        "Draw a broad boat hull.",
+        "Draw a straight mast above the center.",
+        "Add two triangular sails and a small pennant.",
+        "Add a hull stripe and curvy waves.",
+        "Draw a cloud and color the sails."
+      ]
+    },
+    {
+      "id": "hot-air-balloon",
+      "title": "Hot Air Balloon",
+      "revision": 1,
+      "tier": "fun-shapes",
+      "steps": [
+        "Draw a large rounded balloon tapering toward the bottom.",
+        "Add two curved vertical panel lines.",
+        "Draw a small basket below.",
+        "Connect basket and balloon with four ropes.",
+        "Add a distant cloud and playful hanging pennant."
+      ]
+    },
+    {
+      "id": "songbird-branch",
+      "title": "Songbird on a Branch",
+      "revision": 1,
+      "tier": "a-little-detail",
+      "steps": [
+        "Draw an oval body tilted slightly upward.",
+        "Add a small round head and pointed beak.",
+        "Draw a sweeping wing and tapered tail.",
+        "Add three feather arcs and a round eye.",
+        "Draw a curved branch and two claw shapes.",
+        "Add leaves and a blossom beside the bird."
+      ]
+    },
+    {
+      "id": "woodland-cottage",
+      "title": "Woodland Cottage",
+      "revision": 1,
+      "tier": "a-little-detail",
+      "steps": [
+        "Draw a wide rectangle and angled roof.",
+        "Add roof overhang, door and two windows.",
+        "Draw a chimney and broad roof tiles.",
+        "Add a path and two rounded shrubs.",
+        "Draw a tree with layered boughs beside the house.",
+        "Add individual flowers and window details."
+      ]
+    },
+    {
+      "id": "desert-cactus",
+      "title": "Desert Cactus",
+      "revision": 1,
+      "tier": "a-little-detail",
+      "steps": [
+        "Draw a tall rounded cactus trunk.",
+        "Add an upward curving arm on each side.",
+        "Draw two shorter cacti behind it.",
+        "Add broad rib lines and sparse tiny ink spines.",
+        "Draw a little flower on the tallest arm.",
+        "Add layered hills and a low sun."
+      ]
+    },
+    {
+      "id": "butterfly-study",
+      "title": "Butterfly Study",
+      "revision": 1,
+      "tier": "a-little-detail",
+      "steps": [
+        "Draw a slim oval body at the center.",
+        "Add two high broad symmetrical wing lobes.",
+        "Add two smaller lower wings.",
+        "Split each wing with sweeping internal arcs.",
+        "Add broad oval spots inside the lobes.",
+        "Add antennae and gentle edge scallops."
+      ]
+    }
+  ],
+  "stickers": [
+    {
+      "id": "fox",
+      "title": "Fox",
+      "revision": 1,
+      "artDirection": "curled orange fox with cream tail tip",
+      "category": "animals",
+      "tintable": true
+    },
+    {
+      "id": "bee",
+      "title": "Bee",
+      "revision": 1,
+      "artDirection": "gold striped smiling bee with blue wings",
+      "category": "animals",
+      "tintable": true
+    },
+    {
+      "id": "turtle",
+      "title": "Turtle",
+      "revision": 1,
+      "artDirection": "green turtle with round shell scutes",
+      "category": "animals",
+      "tintable": true
+    },
+    {
+      "id": "whale",
+      "title": "Whale",
+      "revision": 1,
+      "artDirection": "blue whale with water spray",
+      "category": "animals",
+      "tintable": true
+    },
+    {
+      "id": "owl",
+      "title": "Owl",
+      "revision": 1,
+      "artDirection": "little tawny owl, rounded wings and wide eyes",
+      "category": "animals",
+      "tintable": false
+    },
+    {
+      "id": "cat",
+      "title": "Cat",
+      "revision": 1,
+      "artDirection": "seated cream tabby with curled tail",
+      "category": "animals",
+      "tintable": true
+    },
+    {
+      "id": "rabbit",
+      "title": "Rabbit",
+      "revision": 1,
+      "artDirection": "upright gray rabbit with pink inner ears",
+      "category": "animals",
+      "tintable": false
+    },
+    {
+      "id": "butterfly",
+      "title": "Butterfly",
+      "revision": 1,
+      "artDirection": "coral and lavender patterned broad wings",
+      "category": "animals",
+      "tintable": true
+    },
+    {
+      "id": "daisy",
+      "title": "Daisy",
+      "revision": 1,
+      "artDirection": "white daisy with gold center, green stem",
+      "category": "nature",
+      "tintable": true
+    },
+    {
+      "id": "sunflower",
+      "title": "Sunflower",
+      "revision": 1,
+      "artDirection": "sunflower head, golden petals and brown disk",
+      "category": "nature",
+      "tintable": true
+    },
+    {
+      "id": "fern",
+      "title": "Fern",
+      "revision": 1,
+      "artDirection": "broad green fern frond",
+      "category": "nature",
+      "tintable": true
+    },
+    {
+      "id": "oak-leaf",
+      "title": "Oak Leaf",
+      "revision": 1,
+      "artDirection": "warm autumn lobed leaf",
+      "category": "nature",
+      "tintable": true
+    },
+    {
+      "id": "mushroom",
+      "title": "Mushroom",
+      "revision": 1,
+      "artDirection": "red-capped woodland mushroom, cream stem",
+      "category": "nature",
+      "tintable": true
+    },
+    {
+      "id": "pine",
+      "title": "Pine Tree",
+      "revision": 1,
+      "artDirection": "layered soft green pine",
+      "category": "nature",
+      "tintable": true
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud",
+      "revision": 1,
+      "artDirection": "soft white cloud with pale blue underside",
+      "category": "nature",
+      "tintable": true
+    },
+    {
+      "id": "rainbow",
+      "title": "Rainbow",
+      "revision": 1,
+      "artDirection": "six broad colorful arcs and tiny clouds",
+      "category": "nature",
+      "tintable": false
+    },
+    {
+      "id": "teapot",
+      "title": "Teapot",
+      "revision": 1,
+      "artDirection": "round mint teapot, purple lid and handle",
+      "category": "everyday",
+      "tintable": true
+    },
+    {
+      "id": "cupcake",
+      "title": "Cupcake",
+      "revision": 1,
+      "artDirection": "pink frosting with sprinkles, blue paper",
+      "category": "everyday",
+      "tintable": false
+    },
+    {
+      "id": "kite",
+      "title": "Kite",
+      "revision": 1,
+      "artDirection": "bright diamond kite with simple ribbon tail",
+      "category": "everyday",
+      "tintable": true
+    },
+    {
+      "id": "book",
+      "title": "Book",
+      "revision": 1,
+      "artDirection": "open cream book, red binding, no words",
+      "category": "everyday",
+      "tintable": true
+    },
+    {
+      "id": "sailboat",
+      "title": "Sailboat",
+      "revision": 1,
+      "artDirection": "blue hull and coral triangular sail",
+      "category": "everyday",
+      "tintable": true
+    },
+    {
+      "id": "umbrella",
+      "title": "Umbrella",
+      "revision": 1,
+      "artDirection": "alternating golden and pink canopy segments",
+      "category": "everyday",
+      "tintable": true
+    },
+    {
+      "id": "house",
+      "title": "House",
+      "revision": 1,
+      "artDirection": "cream cottage, teal roof and round chimney",
+      "category": "everyday",
+      "tintable": true
+    },
+    {
+      "id": "watering-can",
+      "title": "Watering Can",
+      "revision": 1,
+      "artDirection": "rounded blue can with gold handle",
+      "category": "everyday",
+      "tintable": true
+    },
+    {
+      "id": "star",
+      "title": "Star",
+      "revision": 1,
+      "artDirection": "five-point golden rounded star",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "moon",
+      "title": "Moon",
+      "revision": 1,
+      "artDirection": "soft crescent moon in pale cream",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "planet",
+      "title": "Ringed Planet",
+      "revision": 1,
+      "artDirection": "peach planet on tilted lavender ring",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "rocket",
+      "title": "Rocket",
+      "revision": 1,
+      "artDirection": "white and red toy-like rocket, blue window",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "comet",
+      "title": "Comet",
+      "revision": 1,
+      "artDirection": "blue star-shaped comet with curved tail",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "sparkles",
+      "title": "Sparkles",
+      "revision": 1,
+      "artDirection": "three four-point golden glints",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "magic-wand",
+      "title": "Magic Wand",
+      "revision": 1,
+      "artDirection": "friendly purple wand with gold star tip",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "crystal",
+      "title": "Crystal",
+      "revision": 1,
+      "artDirection": "three faceted lavender and cyan fantasy crystals",
+      "category": "space-magic",
+      "tintable": true
+    },
+    {
+      "id": "balloon",
+      "title": "Balloon",
+      "revision": 1,
+      "artDirection": "coral balloon with string",
+      "category": "celebrations",
+      "tintable": true
+    },
+    {
+      "id": "present",
+      "title": "Present",
+      "revision": 1,
+      "artDirection": "purple wrapped box with mint bow",
+      "category": "celebrations",
+      "tintable": true
+    },
+    {
+      "id": "party-hat",
+      "title": "Party Hat",
+      "revision": 1,
+      "artDirection": "blue cone with orange stripes and pom-pom",
+      "category": "celebrations",
+      "tintable": true
+    },
+    {
+      "id": "heart",
+      "title": "Heart",
+      "revision": 1,
+      "artDirection": "rounded rosy heart with subtle highlight",
+      "category": "celebrations",
+      "tintable": true
+    },
+    {
+      "id": "bow",
+      "title": "Bow",
+      "revision": 1,
+      "artDirection": "two-loop red ribbon bow",
+      "category": "celebrations",
+      "tintable": true
+    },
+    {
+      "id": "confetti",
+      "title": "Confetti",
+      "revision": 1,
+      "artDirection": "small grouped colorful paper shapes",
+      "category": "celebrations",
+      "tintable": false
+    },
+    {
+      "id": "snowflake",
+      "title": "Snowflake",
+      "revision": 1,
+      "artDirection": "six-arm icy blue simplified flake",
+      "category": "celebrations",
+      "tintable": true
+    },
+    {
+      "id": "ornament",
+      "title": "Ornament",
+      "revision": 1,
+      "artDirection": "round teal winter ornament with gold band",
+      "category": "celebrations",
+      "tintable": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "blank",
+      "title": "Blank",
+      "revision": 1,
+      "artDirection": "White paper, no illustration; simple opaque base."
+    },
+    {
+      "id": "garden",
+      "title": "Garden",
+      "revision": 1,
+      "artDirection": "Pale sky upper third, low grassy floor at bottom, curved stepping stones along lower edge; keep middle clear."
+    },
+    {
+      "id": "undersea",
+      "title": "Undersea",
+      "revision": 1,
+      "artDirection": "Gradual light aqua field, small sand bank lower edge, two coral silhouettes near outer edges, large water area."
+    },
+    {
+      "id": "woodland",
+      "title": "Woodland",
+      "revision": 1,
+      "artDirection": "Soft forest background, distant trees at sides and mossy clearing in center, subtle ground shadow."
+    },
+    {
+      "id": "space",
+      "title": "Space",
+      "revision": 1,
+      "artDirection": "Deep navy-purple night with faint distant dots and small crescent in upper corner; roomy center; ensure light stickers stand out."
+    },
+    {
+      "id": "farm",
+      "title": "Farm",
+      "revision": 1,
+      "artDirection": "Open sunlit light-green pasture, gentle horizon, distant red barn small in corner and fence low on horizon."
+    },
+    {
+      "id": "seaside",
+      "title": "Seaside",
+      "revision": 1,
+      "artDirection": "Soft blue horizon and broad sandy foreground, gentle curve of tide at one edge, no preplaced animals."
+    },
+    {
+      "id": "winter-village",
+      "title": "Winter Village",
+      "revision": 1,
+      "artDirection": "Pale snowy hills, tiny distant cottages along far edge, soft evening sky, roomy snow foreground."
+    },
+    {
+      "id": "birthday-table",
+      "title": "Birthday Table",
+      "revision": 1,
+      "artDirection": "Pale peach wall with distant bunting high up and clear pastel tabletop across lower two-thirds, no preplaced cake."
+    }
+  ],
+  "symmetryPresets": [
+    {
+      "id": "mirror",
+      "title": "Mirror",
+      "revision": 1,
+      "artDirection": "Reflect across vertical center axis; 2 transforms including identity"
+    },
+    {
+      "id": "up-down",
+      "title": "Up & Down",
+      "revision": 1,
+      "artDirection": "Reflect across horizontal center axis; 2 transforms including identity"
+    },
+    {
+      "id": "four-corners",
+      "title": "Four Corners",
+      "revision": 1,
+      "artDirection": "Both perpendicular reflections; 4 transforms"
+    },
+    {
+      "id": "pinwheel-4",
+      "title": "Pinwheel 4",
+      "revision": 1,
+      "artDirection": "Rotate by multiples of 90 degrees; 4 transforms"
+    },
+    {
+      "id": "flower-6",
+      "title": "Flower 6",
+      "revision": 1,
+      "artDirection": "Rotate by multiples of 60 degrees; 6 transforms"
+    },
+    {
+      "id": "star-8",
+      "title": "Star 8",
+      "revision": 1,
+      "artDirection": "Rotate by multiples of 45 degrees; 8 transforms"
+    },
+    {
+      "id": "kaleidoscope",
+      "title": "Kaleidoscope",
+      "revision": 1,
+      "artDirection": "Four quarter rotations and their vertically reflected variants; 8 transforms"
+    }
+  ],
+  "frames": [
+    {
+      "id": "first-splash",
+      "title": "First Splash",
+      "revision": 1,
+      "artDirection": "Paint dots around exterior ring; center transparent"
+    },
+    {
+      "id": "curious-creator",
+      "title": "Curious Creator",
+      "revision": 1,
+      "artDirection": "Crayon nibs and small stars around perimeter"
+    },
+    {
+      "id": "rainbow-studio",
+      "title": "Rainbow Studio",
+      "revision": 1,
+      "artDirection": "Gentle rainbow arc and little colored swatches, clear center"
+    }
+  ],
+  "modeCards": [
+    {
+      "id": "free-draw",
+      "title": "Free Draw",
+      "revision": 1,
+      "artDirection": "Single curved brush stroke, two crayons"
+    },
+    {
+      "id": "coloring-book",
+      "title": "Coloring Book",
+      "revision": 1,
+      "artDirection": "Half colored original butterfly with bold outlines"
+    },
+    {
+      "id": "learn-to-draw",
+      "title": "Learn to Draw",
+      "revision": 1,
+      "artDirection": "Three successive simple flower doodles"
+    },
+    {
+      "id": "mirror-magic",
+      "title": "Mirror Magic",
+      "revision": 1,
+      "artDirection": "Symmetric floral burst and mirror axis"
+    },
+    {
+      "id": "stamps-stickers",
+      "title": "Stamps & Stickers",
+      "revision": 1,
+      "artDirection": "Overlapping star, leaf and fox stickers"
+    },
+    {
+      "id": "my-gallery",
+      "title": "My Gallery",
+      "revision": 1,
+      "artDirection": "Two overlapping illustrated papers with frame edge"
+    }
+  ]
+}

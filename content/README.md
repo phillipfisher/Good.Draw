@@ -1,0 +1,3 @@
+# Starter content authoring catalog
+
+[starter-content.json](starter-content.json) is the full first-version content recipe list (not a runtime manifest). It is human-authored design data for Claude; titles, IDs, tier/category, descriptions and cumulative steps are specified. Author actual originals, produce associated region masks/guide paths/images and deterministic previews, then create a separate validated bundled runtime catalog per [CONTENT.md](../docs/CONTENT.md). Do not ship the recipe list as a substitute for art. IDs are unique per kind; some are intentionally shared words across kinds, so namespace runtime IDs as kind:id. No external images, commercial characters, runtime downloads or placeholder art. Track exact counts and review output as part of acceptance.

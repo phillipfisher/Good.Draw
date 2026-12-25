@@ -1,0 +1,13 @@
+# Asset provenance — design handoff
+
+Created 2026-12-24 as part of Phillip Fisher's Good.Draw design-only commission. Keep the repository's existing AGPL-3.0 license; no third-party media added. All production rights/asset notices must be reviewed and documented during implementation.
+
+| Asset | Source / creation | Status |
+|---|---|---|
+| reference-art/busy-bee.svg | Original geometry and scene authored by ChatGPT for Good.Draw; no external references, all vectors | Editable illustrative reference; production region map not supplied |
+| reference-art/flower-lesson.svg | Original four cumulative step geometry authored by ChatGPT; no external reference | Editable illustrative lesson board; runtime paths/exports not supplied |
+| reference-art/sticker-scene.svg | Original garden and sticker shapes authored by ChatGPT; no external references | Editable composite mood/style reference, not actual runtime scene/stickers |
+| reference-art/frames.svg | Original frame direction authored by ChatGPT; no external assets | Reference board; individual transparent runtime assets not supplied |
+| brand/appicon.svg, appiconfg.svg, appicon-composite.svg | Exact source from Good.Games commit `34ac672aa7b868c189bfe1b737b92af9850ba011`, `assets/icons/candidates/good-draw/`; candidate foreground and canonical Good Pixel background from portfolio | Candidate for review only; no production adoption or MAUI-generated output verified |
+
+No music, audio recordings, images of real children, commercial logos, protected character assets, stock photos, copied game layouts/levels, or downloaded external visual media. The content recipe JSON is original authoring direction, not exported artwork. Future production assets record actual creator/tool/date/source/revision/rights, exported asset and preview review; do not assume source art license covers unverified outside inputs.
