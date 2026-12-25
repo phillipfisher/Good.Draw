@@ -13,6 +13,7 @@ from unittest import mock
 import app
 import app_store
 import app_store_images as images
+import app_store_release as release
 import ios_delivery
 import ios_version
 import promote_screenshots
@@ -209,6 +210,80 @@ class ImageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 images.upload(b"123", operations)
 
+
+class CreativeTests(unittest.TestCase):
+    def test_artwork_must_match_its_reviewed_copy(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            self.assertEqual(images.load_creatives("1.0", folder), [])
+            (folder / "creative").mkdir()
+            hashes = {}
+            for name, (_, size) in images.CREATIVES.items():
+                (folder / f"creative/{name}.png").write_bytes(png(size))
+                hashes[name] = hashlib.sha256(png(size)).hexdigest()
+            (folder / "creative.json").write_text(json.dumps({"version": "1.0", "images": hashes}))
+            self.assertEqual([i["device"] for i in images.load_creatives("1.0", folder)], ["search", "header"])
+            (folder / "creative/header.png").write_bytes(png((5244, 2950)) + b"!")
+            with self.assertRaises(ValueError):
+                images.load_creatives("1.0", folder)
+
+
+class ReleaseTests(unittest.TestCase):
+    """The review preparation must read before it writes, and keep what the owner already chose."""
+
+    def builds(self, *found):
+        api = mock.Mock()
+        api.list.side_effect = [[item("preReleaseVersions", "p", version="1.0")],
+                                [item("builds", n, version=n, processingState=s, expired=e, buildAudienceType="APP_STORE_ELIGIBLE", uploadedDate="d") for n, s, e in found]]
+        chosen = {"id": None}
+
+        def request(method, path, body=None):
+            if method == "PATCH":
+                chosen["id"] = body["data"]["id"]
+            return {"data": {"id": chosen["id"]} if chosen["id"] else None}
+        api.request.side_effect = request
+        return api, chosen
+
+    def choose(self, api, number, apply=True):
+        release.build(api, {"appId": APP, "version": "1.0"}, item("appStoreVersions", "v"), number, apply)
+
+    def test_only_the_newest_usable_build_is_chosen(self):
+        api, chosen = self.builds(("2.1", "VALID", False), ("1.1", "VALID", False))
+        self.choose(api, "2.1")
+        self.assertEqual(chosen["id"], "2.1")
+        for number, found in (("1.1", [("2.1", "VALID", False), ("1.1", "VALID", False)]), ("2.1", [("2.1", "PROCESSING", False)]), ("2.1", [("2.1", "VALID", True)]), ("3.1", [("2.1", "VALID", False)])):
+            api, chosen = self.builds(*found)
+            with self.assertRaises(ValueError):
+                self.choose(api, number)
+            self.assertIsNone(chosen["id"])
+
+    def test_preview_changes_nothing(self):
+        api, chosen = self.builds(("2.1", "VALID", False))
+        self.choose(api, "2.1", apply=False)
+        release.patch(api, item("x", "1", a=1), {"a": 2}, False, "x")
+        self.assertIsNone(chosen["id"])
+        self.assertTrue(all(c.args[0] == "GET" for c in api.request.call_args_list))
+
+    def test_existing_category_is_kept(self):
+        api = mock.Mock()
+        api.request.return_value = {"data": {"id": "EDUCATION"}}
+        release.category(api, item("appInfos", "i"), True)
+        self.assertTrue(all(c.args[0] == "GET" for c in api.request.call_args_list))
+
+    def test_first_price_is_never_set_on_a_released_app(self):
+        api = mock.Mock()
+        api.request.return_value = {"data": None}
+        with self.assertRaisesRegex(ValueError, "already released"):
+            release.price(api, "/v1/apps/1", [item("appStoreVersions", "v", appVersionState="READY_FOR_DISTRIBUTION")], True)
+        self.assertTrue(all(c.args[0] == "GET" for c in api.request.call_args_list))
+
+    def test_a_paid_app_is_reported_and_not_changed(self):
+        api = mock.Mock()
+        prices = {"data": [{"id": "p", "relationships": {"appPricePoint": {"data": {"id": "pp"}}}}], "included": [item("appPricePoints", "pp", customerPrice="1.99")]}
+        api.request.side_effect = lambda method, path, body=None: prices if "manualPrices" in path else {"data": item("appPriceSchedules", "s")}
+        with self.assertRaisesRegex(ValueError, "not free"):
+            release.price(api, "/v1/apps/1", [], True)
+        self.assertTrue(all(c.args[0] == "GET" for c in api.request.call_args_list))
 
 if __name__ == "__main__":
     unittest.main()

@@ -104,7 +104,7 @@ class Apple:
     def request(self, method, path, payload=None):
         url = path if path.startswith(ORIGIN + "/") else ORIGIN + path
         parts = urlsplit(url)
-        check(parts.scheme == "https" and parts.netloc == urlsplit(ORIGIN).netloc and parts.path.startswith("/v1/"), "Unexpected Apple API URL")
+        check(parts.scheme == "https" and parts.netloc == urlsplit(ORIGIN).netloc and (parts.path.startswith("/v1/") or method == "GET" and parts.path.startswith("/v2/appAvailabilities/")), "Unexpected Apple API URL")
         request = Request(url, method=method, data=json.dumps(payload).encode() if payload else None,
                           headers={"Authorization": "Bearer " + self.token(), "Accept": "application/json", "Content-Type": "application/json"})
         try:
@@ -245,8 +245,8 @@ def main():
     requested = os.environ.get("APP_STORE_VERSION") or listing["version"]
     check(requested == listing["version"], f"Asked for version {requested}, but listing.json describes {listing['version']}")
     check(app.source_version() == listing["version"], "listing.json and the app project have different versions")
-    screenshots = app_store_images.load(listing["version"]) if images else []
-    print(f"The listing for {listing['version']} is valid" + (f", with {len(screenshots)} reviewed screenshots." if images else "."))
+    screenshots = app_store_images.load(listing["version"]) + app_store_images.load_creatives(listing["version"]) if images else []
+    print(f"The listing for {listing['version']} is valid" + (f", with {len(screenshots)} reviewed images." if images else "."))
     if mode == "validate":
         return
     check(mode in ("preview", "apply") and (mode == "apply" or not images), "Screenshots are only uploaded together with apply")
@@ -254,7 +254,7 @@ def main():
         version = sync(api, listing, mode == "apply")
         if images:
             app_store_images.sync(api, listing, version, screenshots)
-    print(f"Still by hand in App Store Connect: build, review details, age rating, privacy answers, price, submission.\nhttps://appstoreconnect.apple.com/apps/{listing['appId']}")
+    print(f"Build, review details, category, age rating and price: see app_store_release.py. By hand: privacy answers, content rights, submission.\nhttps://appstoreconnect.apple.com/apps/{listing['appId']}")
 
 
 def run(action):

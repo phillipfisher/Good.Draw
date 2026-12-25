@@ -1,4 +1,4 @@
-"""Upload reviewed screenshots to the asset library and place them on the version. Never deletes anything."""
+"""Upload reviewed screenshots and artwork to the asset library and place them on the version. Never deletes anything."""
 import hashlib
 import json
 import struct
@@ -15,6 +15,9 @@ ASSETS = app.ROOT / "appstore/assets"
 SIZES = {"iphone": (1320, 2868), "ipad": (2048, 2732)}
 PLACEMENT = "APP_SCREENSHOT"
 CATEGORY = "APP_SCREENSHOTS_AND_PREVIEWS"
+ARTWORK = "CREATIVE_ASSETS"
+# Search comes first: Apple may otherwise put the universal header there too.
+CREATIVES = {"search": ("APP_STORE_SEARCH_RESULTS_ASSET", (3840, 2560)), "header": ("PRODUCT_PAGE_HEADER_ASSET", (5244, 2950))}
 READY = {"PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "WAITING_FOR_REVIEW", "IN_REVIEW", "ACCEPTED", "APPROVED"}
 
 
@@ -43,17 +46,35 @@ def load(version, folder=ASSETS):
     return images
 
 
+def load_creatives(version, folder=ASSETS):
+    """The reviewed header and search results image, or nothing when there are none yet."""
+    file = folder / "creative.json"
+    if not file.is_file():
+        return []
+    record = json.loads(file.read_text(encoding="utf-8"))
+    check(record["version"] == version and set(record["images"]) == set(CREATIVES), "creative.json must describe the header and the search image of this version")
+    images = []
+    for device, (placement, size) in CREATIVES.items():
+        content = (folder / "creative" / f"{device}.png").read_bytes()
+        digest = hashlib.sha256(content).hexdigest()
+        check(record["images"][device] == digest, f"{device}.png differs from its reviewed copy")
+        check(png_size(content) == size, f"{device}.png must be {size[0]}x{size[1]}")
+        images.append({"file": f"GoodDraw-{device}.png", "content": content, "size": size, "device": device, "placement": placement, "category": ARTWORK, "name": f"GoodDraw-{digest[:24]}-{device}"})
+    return images
+
+
 def target(catalog, image):
     """The one placement group Apple's own catalog offers for this device and size."""
     width, height = image["size"]
+    placement, category = image.get("placement", PLACEMENT), image.get("category", CATEGORY)
     specs = {s["specId"] for s in catalog["imageSpecs"]
              if s["dimensions"]["minWidth"] <= width <= s["dimensions"]["maxWidth"] and s["dimensions"]["minHeight"] <= height <= s["dimensions"]["maxHeight"]
              and any(x.lower().lstrip(".") == "png" for x in s["fileExtensions"]) and len(image["content"]) <= s["maxFileSize"]}
     feature = one([f for f in catalog["features"] if f["featureId"] == "APP_STORE_VERSIONS"], "store version feature")
-    limits = {g: l["maxCount"] for p in feature["placementPolicies"] if p["placementType"] == PLACEMENT for l in p["groupLimits"] for g in l["groupIds"]}
-    kind = one([t for t in catalog["placementTypes"] if t["placementTypeId"] == PLACEMENT and CATEGORY in t["acceptsAssetCategories"]], "screenshot placement")
+    limits = {g: l["maxCount"] for p in feature["placementPolicies"] if p["placementType"] == placement for l in p["groupLimits"] for g in l["groupIds"]}
+    kind = one([t for t in catalog["placementTypes"] if t["placementTypeId"] == placement and category in t["acceptsAssetCategories"]], f"{placement} placement")
     groups = {m["placementGroupId"]: specs & set(m["specs"]) for m in kind["specMappings"]
-              if m["placementGroupId"] in limits and image["device"].upper() in m["placementGroupId"] and specs & set(m["specs"])}
+              if m["placementGroupId"] in limits and (m["placementGroupId"] == "DEFAULT_PROFILE" if category == ARTWORK else image["device"].upper() in m["placementGroupId"]) and specs & set(m["specs"])}
     if len(groups) > 1:
         preferred = ("IPHONE_DYNAMIC_ISLAND_LARGE",) if image["device"] == "iphone" else ("LARGE", "13")
         groups = {g: s for g, s in groups.items() if any(p in g for p in preferred)}
@@ -93,7 +114,7 @@ def store(api, library, image, existing):
     match = [x for x in existing if x["attributes"].get("referenceName") == image["name"]]
     check(len(match) <= 1, "Duplicate images at Apple")
     item = api.request("GET", path_of(match[0]))["data"] if match else api.request("POST", "/v1/appAssetLibraryImages", data(
-        "appAssetLibraryImages", {"fileName": image["file"], "fileSize": len(image["content"]), "category": CATEGORY, "referenceName": image["name"]},
+        "appAssetLibraryImages", {"fileName": image["file"], "fileSize": len(image["content"]), "category": image.get("category", CATEGORY), "referenceName": image["name"]},
         {"assetLibrary": ("appAssetLibraries", library["id"])}))["data"]
     check(item["attributes"]["fileSize"] == len(image["content"]), "An image with this name differs at Apple")
     if item["attributes"]["state"] == "AWAITING_UPLOAD":
@@ -114,8 +135,8 @@ def wait_ready(api, item, image, specs):
     raise RuntimeError("Apple is still processing the images; run again later to resume")
 
 
-def placed(api, localization, group):
-    items = api.list(path_of(localization) + "/placements", **{"filter[placementType]": PLACEMENT, "filter[placementGroup]": group, "sort": "placementGroupPosition", "include": "image"})
+def placed(api, localization, placement, group):
+    items = api.list(path_of(localization) + "/placements", **{"filter[placementType]": placement, "filter[placementGroup]": group, "sort": "placementGroupPosition", "include": "image"})
     return [(p["id"], p.get("relationships", {}).get("image", {}).get("data", {}).get("id")) for p in items]
 
 
@@ -130,13 +151,13 @@ def sync(api, listing, version, images):
     groups = {}
     for image in images:
         group, specs, limit = target(catalog, image)
-        groups.setdefault(group, (limit, []))[1].append((image, specs))
+        groups.setdefault((image.get("placement", PLACEMENT), group), (limit, []))[1].append((image, specs))
     # Check every group before changing any.
-    for group, (limit, members) in groups.items():
-        check(len(members) <= limit, f"Apple allows {limit} screenshots in {group}")
+    for (placement, group), (limit, members) in groups.items():
+        check(len(members) <= limit, f"Apple allows {limit} images in {group}")
         wanted = {i["name"] for i, _ in members}
-        others = [i for _, i in placed(api, localization, group) if names.get(i) not in wanted]
-        check(not others, f"{group} already shows {len(others)} other screenshots. Remove those in App Store Connect first; nothing was changed")
+        others = [i for _, i in placed(api, localization, placement, group) if names.get(i) not in wanted]
+        check(not others, f"{placement} {group} already shows {len(others)} other images. Remove those in App Store Connect first; nothing was changed")
 
     ids = {}
     for _, members in groups.values():
@@ -144,18 +165,18 @@ def sync(api, listing, version, images):
             item = store(api, library, image, existing)
             wait_ready(api, item, image, specs)
             ids[image["name"]] = item["id"]
-    for group, (_, members) in groups.items():
-        current = {i: p for p, i in placed(api, localization, group)}
+    for (placement, group), (_, members) in groups.items():
+        current = {i: p for p, i in placed(api, localization, placement, group)}
         order = []
         for image, _ in members:
             i = ids[image["name"]]
             order.append(current.get(i) or api.request("POST", "/v1/appAssetLibraryPlacements", data(
-                "appAssetLibraryPlacements", {"placementType": PLACEMENT, "placementGroup": group},
+                "appAssetLibraryPlacements", {"placementType": placement, "placementGroup": group},
                 {"image": ("appAssetLibraryImages", i), "appStoreVersionLocalization": ("appStoreVersionLocalizations", localization["id"])}))["data"]["id"])
-        if [p for p, _ in placed(api, localization, group)] != order:
+        if [p for p, _ in placed(api, localization, placement, group)] != order:
             body = data("appAssetLibraryPlacementOrderingRequests", {"placementGroup": group}, {"appStoreVersionLocalization": ("appStoreVersionLocalizations", localization["id"])})
             body["data"]["relationships"]["orderedPlacements"] = {"data": [{"type": "appAssetLibraryPlacements", "id": p} for p in order]}
             api.request("POST", "/v1/appAssetLibraryPlacementOrderingRequests", body)
-        if [p for p, _ in placed(api, localization, group)] != order:
-            raise RuntimeError(f"Apple does not show the screenshots of {group} in the right order")
-        print(f"Placed and read back {len(order)} screenshots in {group}.")
+        if [p for p, _ in placed(api, localization, placement, group)] != order:
+            raise RuntimeError(f"Apple does not show the images of {placement} {group} in the right order")
+        print(f"Placed and read back {len(order)} images in {placement} {group}.")
