@@ -8,6 +8,7 @@ Observed on 2026-12-24 while preparing the design. These are source **commit SHA
 | [Good.Frame](https://github.com/phillipfisher/Good.Frame/tree/2f61f638e66a8e4bbbbdfe72276a991fe6fa406a) | `2f61f638e66a8e4bbbbdfe72276a991fe6fa406a` | 0.1.0-preview.1, package not publicly published; runtime roster rev 1 |
 | [Good.Family](https://github.com/phillipfisher/Good.Family/tree/3caf60a833ccf658af8ab3b4313c099dc76c3818) | `3caf60a833ccf658af8ab3b4313c099dc76c3818` | 0.1.0-preview.1, package not publicly published |
 | [GoodPixel](https://github.com/phillipfisher/GoodPixel/tree/7bace635367d54c20324adad34fe34c5a1a96c86) | `7bace635367d54c20324adad34fe34c5a1a96c86` | observed compatible Skia/MAUI baseline |
+| **In use since 2026-12-25** | Good.Frame `b15d4d1eb96bd12e53fe8b7fe9dbbcc52ae705f0`, Good.Family `d45deec868ee999091c69a3e3fbc90184ba8603e` | 0.1.0-preview.4 packages, see [packages](../packages/README.md); Good.Games 1.8.1 `f7664da` for the Apple standard |
 | Good.Draw | `d1dfdd6c2f53104b93d80fec3eb672350c22eb8a` | pre-handoff scaffold, .gitignore and AGPL-3.0 LICENSE only |
 
 ## Required reading

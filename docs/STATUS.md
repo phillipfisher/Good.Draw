@@ -1,6 +1,6 @@
 # Status — 2026-12-25
 
-The game is implemented: all five creative modes, the gallery and all starter art work on an Android emulator, on an iPad simulator and, as far as automation could check, on Windows. It is **not release-ready**. No physical device or signed build has been tested, and several gates below need the owner.
+The game is implemented: all five creative modes, the gallery and all starter art work on an Android emulator, on an iPad simulator and, as far as automation could check, on Windows. It is **not release-ready**. A signed build is on TestFlight, but nobody has tried it on a physical device yet, and several gates below need the owner.
 
 | Phase | State |
 |---|---|
@@ -15,7 +15,7 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 
 | Command | Result |
 |---|---|
-| `dotnet test --solution Good.Draw.slnx -c Release` | 107 passed |
+| `dotnet test --solution Good.Draw.slnx -c Release` | 109 passed |
 | `dotnet run -c Release --project eng/Good.Draw.Authoring -- check` | valid: 24 coloring, 12 lessons, 40 stickers, 8 scenes + blank, 7 patterns, 3 frames, 6 mode cards; 9507 KiB |
 | The same tests and check on GitHub (Ubuntu, `eeac74a`) | passed |
 | `dotnet build src/Good.Draw.App -f net11.0-android -c Release -p:RuntimeIdentifier=android-x64` | succeeds, 30 MB APK, debug key |
@@ -24,7 +24,7 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 | Screenshot Maker, iPad Pro 13-inch simulator ([run 51730800742](https://github.com/phillipfisher/Good.Draw/actions/runs/51730800742), `f635b6d`) | Release build ran; all 229 content files match the catalog; 9 of 9 screens captured |
 | The same run, iPhone simulator | 6 screens captured, then stopped by a fault in the capture script (the next run, 51739010403, stopped there on both devices, again because of the script); Stamps & Stickers, gallery and settings not yet seen on iPhone |
 | App Store metadata, read-only preview ([run 51713895871](https://github.com/phillipfisher/Good.Draw/actions/runs/51713895871)) | matches app 6851860094, draft 1.0; nothing changed at Apple |
-| iOS TestFlight workflow | set up, never run |
+| iOS TestFlight ([run 51753309402](https://github.com/phillipfisher/Good.Draw/actions/runs/51753309402), `844a112`) | tests, signing and checks passed; Apple accepted **1.0 (2.1)** |
 
 ## Acceptance results
 **Portable (E01–E14, S01–S08, S10–S12, C01–C03, C05, C06, R01–R03):** covered by the automated tests above. The memory test failed once when it shared the process with other tests. It now runs alone and has passed since.
@@ -34,6 +34,8 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 - Pinch zoom; a stroke in progress disappears when the second finger lands and leaves no mark.
 - A stroke survives Home, process kill and reopen.
 - Rename, duplicate, Trash, restore, delete forever, and PNG export through the system picker (1536×1536, no metadata), including cancel.
+- **Prevent In-Game Deletes**, with the real Good Family app: Clear, Move to Trash and Delete forever each ask for the Family PIN and then the usual question. A wrong PIN, Back, or no Family PIN leaves the drawing unchanged. An unprotected player only sees the usual question.
+- A quick circle stays round and closed, and filling it leaves no seam.
 - First Splash is earned, equipped and shown on the badge.
 - The merged manifest asks only for the Good Family permission and the app's own internal receiver permission. No internet permission.
 
@@ -62,13 +64,10 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 - Long sessions by real toddlers and adults; frame rate on real hardware.
 
 ## Known limits
-- On the iOS simulator, quick strokes lost points near their start, so curves came out flattened. Likely cause, not yet confirmed: iOS combines several finger positions into one event when the app is busy, and only the last one is used. Drawing more slowly in the capture script reduced this but did not remove it on the iPad.
-- Fill stops at the soft edge of a line, as specified (color distance 12), which leaves a faint light seam beside strokes of the same color.
 - Status bar icons are white on the light reward and frame pages. Those pages belong to Good.Frame.
 - A hard process kill can lose at most the last few seconds, as designed (save after 2 s idle, or every 10 s).
 
 ## Owner gates
-1. Good.Frame lists `good-draw` since roster revision 2. This game still uses the tested preview.1 packages; moving to preview.2 is a separate step.
-2. Register the Android and Windows app IDs. Those builds use `com.phillipfisher.gooddraw.dev`. iOS uses the registered `com.phillipfisher.gooddraw`.
-3. The shared Android signing key.
-4. Privacy and support pages, store forms and children's policy review.
+1. Register the Android and Windows app IDs. Those builds use `com.phillipfisher.gooddraw.dev`. iOS uses the registered `com.phillipfisher.gooddraw`.
+2. The shared Android signing key.
+3. The remaining App Store answers and the submission, see [LISTING.md](../appstore/LISTING.md), and a children's policy review.
