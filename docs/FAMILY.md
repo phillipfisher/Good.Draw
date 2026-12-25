@@ -4,6 +4,8 @@ This app is participating in the Good Games ecosystem. **Use the real Good.Frame
 
 ## Runtime catalog request (separate authorization)
 
+**Done upstream:** Good.Frame lists `good-draw` since roster revision 2 (`1a6a087`). The request below is kept as history. The signed cross-app check is still open.
+
 The observed portfolio registry reserves `good-draw`; Good.Frame runtime catalog rev 1 lacks the entry. Good Family permits unknown IDs by default (unless explicit policy exists); do not claim the parent can designate Good Draw in its catalog until actual roster change is verified. Proposed entry, subject to separate owner authorization and actual latest catalog schema:
 
 ```json

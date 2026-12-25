@@ -15,11 +15,11 @@ Phillip asked for a fully fleshed-out Good.Draw, delegated in-game product decis
 | Per-profile art, actual Good.Frame/Family, optional earned three frames | Matches ecosystem; no parallel profile or exploitative rewards. |
 | Silent launch and v1, no music/effects/haptics | Creative calm, no repetitive sound, respects background media; no empty toggles. |
 | English first, iOS/iPad, Android, Windows unpackaged with MAUI and Skia | Match current ecosystem; no promise before tested. |
-| Original art, light/dark art-table identity, shared icon candidate as reference | Consistent brand with distinct gameplay; don't silently ship candidate. |
+| Original art, light/dark art-table identity, shared icon candidate as reference | Consistent brand with distinct gameplay. The icon has since been approved in Good.Games 1.8.0 and is used by the app. |
 | No photo import/online shares/accounts/AI/professional editor | Privacy and scope, kid-friendly simplicity. OS user-selected PNG export only. |
 
 ## External decisions NOT made
 
-No changes to Good.Games, Good.Frame, Good.Family or other repos; shared runtime catalog registration requires separately scoped owner authorization. Candidate icon adoption for production, store/bundle/app registration, signing/provisioning, package publication, store listing submission, distribution, real support/privacy URLs and any child-category policy gate remain separately verified/authorized. No invented IDs or store links. Good.Draw's existing license is retained. The handoff is ready to use independently of these release gates; Claude should proceed with all unblocked implementation and report genuine external blockers.
+No changes to Good.Games, Good.Frame, Good.Family or other repos; shared runtime catalog registration requires separately scoped owner authorization. Store/bundle/app registration, signing/provisioning, package publication, store listing submission, distribution, real support/privacy URLs and any child-category policy gate remain separately verified/authorized. No invented IDs or store links. Good.Draw's existing license is retained. The handoff is ready to use independently of these release gates; Claude should proceed with all unblocked implementation and report genuine external blockers.
 
 Any later deviation from this design: record exact item, reason, consequences, test, whether reversible, and reference version; ask only if fundamental product/irreversible or outside repo scope.

@@ -8,7 +8,7 @@ No publication authorized. Current evidence and open gates are in [STATUS.md](ST
 - [ ] Good.Frame real package/version lock; actual shared Family profile/limits/PINs, catalog entry and refresh, no bypass, frame presentation and earned persistence. Verify signed iOS App Group/Android key compatibility and Windows unpackaged.
 - [ ] All automated core/render/storage/content/negative tests green; platform builds and device matrix recorded.
 - [ ] Real responsive screens and accessibility review (VoiceOver/TalkBack/Narrator, text, contrast, touch, orientation, reduced motion); actual performance evidence.
-- [ ] Original asset rights and provenance, candidate icon explicitly adopted for shipping, generated platform icon visually checked incl. masks and sizes.
+- [ ] Original asset rights and provenance, approved icon adopted (done, Good.Games 1.8.0), generated platform icon visually checked incl. masks and sizes.
 - [ ] Actual registered bundle/package IDs and store title verified; owner-approved signing/config, no secrets. Current official policy, age/children's requirements, external share/link strategy, privacy manifest/declarations and real support/privacy URLs verified.
 - [ ] Genuine screenshots/video from tested build, not mockups; truthful copy; source/license acknowledgments verified. Separate listing-only update from binary distribution where appropriate.
 - [ ] Explicit owner authorization for TestFlight/internal track, upload/submission, production distribution or package publishing. No implicit approval from design request.
