@@ -1,0 +1,86 @@
+{
+  "iphone/01-menu.png": {
+    "sha256": "b12f63fcc53bf2654ed2ddcb49c336c2713343dcb096903610f3f96c867eaecf",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "iphone/02-free-draw.png": {
+    "sha256": "fa1e84866dd0aaecc7d8195e239a66ad08128def6ba4c1ee8d23027abf596428",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "iphone/03-coloring.png": {
+    "sha256": "a3efaa651a7fc45aecc687b8f88506a7a6002ccdc45f4e68c0fbd47820ea7b51",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "iphone/04-lesson.png": {
+    "sha256": "53e78bf3ea5190120f005b112e628f28980bebdc1bec018734a63efbc94eba68",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "iphone/05-mirror.png": {
+    "sha256": "ef464964501d5d6d5f1d6171461ff6ae815c1ba85438d28f531707e552e2357c",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "iphone/06-stickers.png": {
+    "sha256": "2406a264735e2d176cc0d05749c325205ceb5160118e5fa0b0c1fee1d9ff613e",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "iphone/07-gallery.png": {
+    "sha256": "cc9d95186b1aedfc569fe8ae2bd3f235a39b045d52948b3848d95779c868c8de",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "ipad/01-menu.png": {
+    "sha256": "8d0b40bf91027b752f2048db01e391bc259a6e63819d694937cd7fe53e39737f",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "ipad/02-free-draw.png": {
+    "sha256": "ab86734051eec294fb7191da8e5a41c1eacfc8b114f93f874e990d7363891167",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "ipad/03-coloring.png": {
+    "sha256": "b32ace340acc8c54e89f38161d212978f7496a78228c80ce1ba5ce3a022ea76a",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "ipad/04-lesson.png": {
+    "sha256": "f7285e5b057635a4b14a511189b9090f5b2e08d26f1f575502e8a2d2cb270d14",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "ipad/05-mirror.png": {
+    "sha256": "0776741ed36845e7b2d0ec72fe48555b769d7afb33bef07ed4fc7f3156d63bc0",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "ipad/06-stickers.png": {
+    "sha256": "d21bba56201b000d72be7d3de0fb1b87d9d7c4c588d2e0b35baa9b98d7726886",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  },
+  "ipad/07-gallery.png": {
+    "sha256": "db5b8aab372a102b856e4fbea821c3904b4f7d3fe7552d0f1160376a462b1573",
+    "version": "1.0",
+    "sourceSha": "844a11288949f6071b3da8a8561d2be3711c996f",
+    "run": "51753253905"
+  }
+}
