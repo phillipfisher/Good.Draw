@@ -2,7 +2,7 @@
 
 **Make something wonderful.** Good Draw is an offline, completely free art playground for the whole family. It is a Good Games title, not a professional editor and not a color-by-number game.
 
-**Status:** playable, not released. The complete game runs on an Android emulator and on Windows; iOS compiles but has never been run. See [STATUS.md](docs/STATUS.md) for what was and was not tested.
+**Status:** playable, not released. The complete game runs on an Android emulator and on Windows; iOS builds are made by GitHub Actions; see [appstore/README.md](appstore/README.md). See [STATUS.md](docs/STATUS.md) for what was and was not tested.
 
 <img src="docs/screenshots/menu.png" width="200" alt="Main menu"> <img src="docs/screenshots/coloring-book.png" width="200" alt="Coloring a bee"> <img src="docs/screenshots/mirror-magic.png" width="200" alt="Mirror drawing"> <img src="docs/screenshots/gallery.png" width="200" alt="Gallery">
 
@@ -41,6 +41,6 @@ On Windows, set `GOODFAMILY_TEST_STORE` to an empty folder first, or the app use
 5. Use the [starter content catalog](content/starter-content.json) and [art references](design/README.md). Create production assets before claiming a content-complete build.
 6. Execute [implementation plan](docs/IMPLEMENTATION.md), [acceptance tests](docs/ACCEPTANCE.md), and [release gate](docs/RELEASE.md). Update [STATUS.md](docs/STATUS.md) with actual evidence.
 
-Draft marketing and privacy requirements are in [appstore/LISTING.md](appstore/LISTING.md) and [docs/PRIVACY.md](docs/PRIVACY.md). Decisions delegated for this game, and things still requiring external authorization, are in [docs/DECISIONS.md](docs/DECISIONS.md).
+The App Store checklist and privacy design are in [appstore/LISTING.md](appstore/LISTING.md) and [docs/PRIVACY.md](docs/PRIVACY.md). Decisions delegated for this game, and things still requiring external authorization, are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 Good games. No ads. No strings attached.

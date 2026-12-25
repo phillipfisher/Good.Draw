@@ -54,8 +54,7 @@ Windows 11, SDK 11.0.101, MAUI 11.0.20, SkiaSharp 4.159.0. References as pinned 
 - A hard process kill can lose at most the last few seconds, as designed (save after 2 s idle, or every 10 s).
 
 ## Owner gates
-1. Add `good-draw` to the Good.Frame roster (exact entry in [FAMILY.md](FAMILY.md)). Until then Good Family cannot list the game.
-2. Choose and register the shipping app IDs. Builds use `com.phillipfisher.gooddraw.dev`.
-3. Approve the candidate icon. Builds show a temporary icon marked DEV.
-4. iOS team, App Group and provisioning; the shared Android signing key.
-5. Privacy and support pages, store forms and children's policy review.
+1. Good.Frame lists `good-draw` since roster revision 2. This game still uses the tested preview.1 packages; moving to preview.2 is a separate step.
+2. Register the Android and Windows app IDs. Those builds use `com.phillipfisher.gooddraw.dev`. iOS uses the registered `com.phillipfisher.gooddraw`.
+3. The shared Android signing key.
+4. Privacy and support pages, store forms and children's policy review.

@@ -1,52 +1,29 @@
-# Good Draw — draft App Store / Play listing
+# App Store checklist
 
-**Draft only (not submitted, not a claim of current features).** Copy for use only once implementation and relevant features are actually verified. Locale en-US. Good.Games registry reports iOS title **Good Draw: Ad-Free Drawing** registered by owner, no verified live listing. Confirm current OS bundle/app IDs, available title, metadata limits, age/children policy, export/link handling and actual privacy/support URLs before submitting. Android/Windows status unverified.
+The listing text is in [listing.json](listing.json); [README.md](README.md) explains the actions that use it. Nothing has been submitted.
 
-- Display name: Good Draw
-- iOS draft store title: Good Draw: Ad-Free Drawing (verify)
-- Subtitle draft: Draw, color & create freely
-- Short description draft: Draw, color, learn and make joyful art. Free, offline, no ads.
-- Promotional line: A little art studio for the whole family.
+- App: Good Draw: Ad-Free Drawing, `com.phillipfisher.gooddraw`, Apple ID 6851860094
+- Draft version at Apple on 2026-12-24: 1.0, prepare for submission
 
-## Description (planned copy)
-Grab a color and make something wonderful! Good Draw is a playful art studio for little artists and big imaginations.
+## By hand in App Store Connect
+- [ ] Choose the tested TestFlight build
+- [ ] Review contact and the note below
+- [ ] Age rating questionnaire
+- [ ] Privacy answers. The app collects no data; check that against the build being submitted
+- [ ] Category, price (free) and availability
+- [ ] Content rights and export compliance. The app declares no non-exempt encryption
+- [ ] Decide about the Kids category. It has extra rules for links and sharing that were not reviewed
 
-- Free Draw: choose a brush, paper and colors and let your imagination go.
-- Coloring Book: fill original pictures or color them your own way.
-- Learn to Draw: follow friendly visual steps, at your own pace.
-- Mirror Magic: make lovely mirrored and swirling patterns with a single stroke.
-- Stamps & Stickers: build cheerful scenes with original stickers and your own drawings.
-- My Gallery: keep your creations, return to them later and save pictures to your device.
-
-Big, forgiving controls and a Little Hands layout make it easy to start. More colors and creative patterns keep things interesting as you grow. No scores, no pressure, no right or wrong way to make art. Your work stays local, and you can play offline. Good Draw is completely free, without ads, subscriptions or in-app purchases.
-
-Good games. No ads. No strings attached.
-
-## Draft keywords
-drawing,coloring,art,paint,sketch,sticker,creativity,mirror,family,offline
-(Verify current storefront rules/limits; do not claim rankings or competitor names.)
-
-## Screenshot storyline (real build only)
-1. “A little art studio for everyone” — actual main menu.
-2. “Draw whatever you imagine” — actual colorful free drawing with visible tools.
-3. “Color your own way” — actual original page and region fill.
-4. “Learn one step at a time” — actual lesson with guide/reference, no fake grading.
-5. “Make magical patterns” — actual mirror design with preset.
-6. “Build a scene with stickers” — actual scene, stickers and accessible controls.
-7. “Keep every creation” — actual local gallery, synthetic test content.
-8. Optional “Made for little hands” — real simplified layout, not fabricated mockup.
-
-Use real device screen dimensions/orientation, owner-approved icon, actual build, programmatically authored synthetic art (no family data) and truthful claims. Test portrait/tablet layouts first. Video optional only after playable build; no promotional music mandated.
+## Before submitting
+- [ ] Update the Good Draw section of the privacy page and the game page. Both still describe the app as planned and say that drawing and export features will be documented later
+- [ ] Try the build on a real iPhone and iPad
 
 ## Draft reviewer note
 Hello App Review Team,
 
-Thank you for reviewing Good Draw. Good Draw is an offline creative game with drawing, coloring, visual lessons, symmetrical drawing, sticker scenes and a local artwork gallery. There are no ads, purchases or accounts. [Replace with verified launch/profile behavior, supported family integration, actual export flow and any review-specific access instructions for this build.]
+Thank you for reviewing Good Draw. Good Draw is an offline creative game with drawing, coloring, visual lessons, symmetrical drawing, sticker scenes and a local artwork gallery. There are no ads, purchases or accounts. No sign-in or special setup is needed: the app opens with a default local player. "Save as a picture" under More opens the system Files sheet. The optional companion app Good Family, by the same developer, can share local players and time limits on the device. Good Draw works fully without it.
 
 Thank you for your consideration.
 
 Phillip Fisher
 Developer, Good Draw
-
-## To verify
-What's New: actual changes; Support / Privacy: verified Good Games Website destinations (not guessed). Age/content rating: complete current official questionnaires. Children-specific constraints: review current requirements and actual SDK manifests/permissions. Registration/signing/release actions require separate owner approval. No fake store URLs, ratings, version or submission status.
