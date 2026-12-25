@@ -69,6 +69,8 @@
   <!-- The App Group shares players with Good Family and the other Good Games. The provisioning profile must include it. -->
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
     <CodesignEntitlements>Platforms\iOS\Entitlements.plist</CodesignEntitlements>
+    <!-- The app checks its art against the catalog; Release builds would otherwise rewrite every PNG. -->
+    <OptimizePNGs>false</OptimizePNGs>
   </PropertyGroup>
   <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' and ($(RuntimeIdentifier.StartsWith('iossimulator-')) or ('$(Configuration)' == 'Debug' and !$(RuntimeIdentifier.StartsWith('ios-'))))">
     <CodesignKey>-</CodesignKey>

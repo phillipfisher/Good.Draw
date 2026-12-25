@@ -1,4 +1,6 @@
 """What identifies this app at Apple."""
+import hashlib
+import json
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
@@ -23,3 +25,21 @@ def source_version():
     version = project.findtext("./PropertyGroup/ApplicationDisplayVersion") or ""
     require(re.fullmatch(r"\d+(\.\d+){1,2}", version), "ApplicationDisplayVersion must be two or three numbers.")
     return version
+
+
+def verify_content(read):
+    """Every bundled art file must still match the catalog, or the app refuses to open it. `read` takes a path in the app bundle."""
+    files = [f for entry in json.loads(read("content/catalog.json"))["entries"] for f in entry["files"].values()]
+    require(files, "The catalog in the app is empty.")
+    for file in files:
+        try:
+            data = read("content/" + file["path"])
+        except (KeyError, OSError):
+            data = b""
+        require(hashlib.sha256(data).hexdigest() == file["sha256"], f"{file['path']} in the app differs from the catalog.")
+    print(f"All {len(files)} content files in the app match the catalog.")
+
+
+if __name__ == "__main__":
+    import sys
+    verify_content(lambda path: (Path(sys.argv[1]) / path).read_bytes())

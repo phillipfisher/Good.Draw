@@ -23,6 +23,7 @@ with zipfile.ZipFile(app.IPA) as archive:
     require("iPhoneOS" in info.get("CFBundleSupportedPlatforms", []), "Not a device build.")
     require(f"{bundle}/PrivacyInfo.xcprivacy" in names, "The privacy manifest is missing.")
     require(plistlib.loads(archive.read(f"{bundle}/PrivacyInfo.xcprivacy")).get("NSPrivacyTracking") is False, "The privacy manifest must declare no tracking.")
+    app.verify_content(lambda path: archive.read(f"{bundle}/{path}"))
 
 expanded = Path(os.environ["RUNNER_TEMP"]) / "gooddraw-ipa-check"
 shutil.rmtree(expanded, ignore_errors=True)

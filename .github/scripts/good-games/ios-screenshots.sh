@@ -9,6 +9,7 @@ mkdir -p "$tools"
 
 install_ios
 dotnet build "$APP_PROJECT" -f net11.0-ios -c Release -p:RuntimeIdentifier=iossimulator-arm64
+python3 "$here/app.py" src/Good.Draw.App/bin/Release/net11.0-ios/iossimulator-arm64/Good.Draw.App.app
 
 node=node-v24.24.0-darwin-arm64
 checked_download "https://nodejs.org/dist/v24.24.0/$node.tar.gz" \
